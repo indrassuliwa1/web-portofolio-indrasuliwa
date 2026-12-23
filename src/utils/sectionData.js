@@ -199,26 +199,178 @@ export const EXPERIENCE_DATA = [
   },
 ];
 
-export const CERTIFICATES_DATA = [
-  { id: 1, title: "Full Stack Web Development & Laravel", issuer: "PT Air Consulting Group", date: "2026" },
-  { id: 2, title: "Cyber Security International", issuer: "International Cybersecurity Institute", date: "2024" },
-  { id: 3, title: "Magang & Studi Independen BISA AI", issuer: "BISA AI", date: "2024" },
-  { id: 4, title: "Mentor Web Development", issuer: "ICC 2025", date: "2024" },
-  { id: 5, title: "Deteksi Topik Dalam Dokumen Menggunakan BERTopic", issuer: "AI & NLP Academy", date: "2024" },
-  { id: 6, title: "How UI/UX Impact Your Business", issuer: "Design Excellence Center", date: "2024" },
-  { id: 7, title: "Digital Privacy in the Modern Age", issuer: "Cybersecurity Academy", date: "2024" },
-  { id: 8, title: "Adaptability and Resilience as Essential Soft Skills", issuer: "Professional Development", date: "2024" },
-  { id: 9, title: "Effective Short Video Creation with AI Tools", issuer: "Content Creation Institute", date: "2024" },
-  { id: 10, title: "English as a Career Catalyst", issuer: "Language Learning Academy", date: "2024" },
-  { id: 11, title: "Keamanan Online untuk Pemula", issuer: "Cyber Protection Institute", date: "2024" },
-  { id: 12, title: "Kolaborasi Beberapa Tools Desain", issuer: "Design Tools Academy", date: "2024" },
+// Gambar sertifikat ada di folder /public/Sertifikat.
+// Untuk menambah sertifikat baru: taruh gambarnya di folder itu lalu tambahkan satu objek di sini.
+// Sertifikat bertanda "TODO" belum punya data penerbit/tahun yang pasti — silakan disesuaikan.
+export const CERTIFICATE_CATEGORIES = [
+  "Semua",
+  "Profesional",
+  "Keamanan Siber",
+  "AI & Kreatif",
+  "Desain & Produk",
+  "Soft Skills & Bahasa",
 ];
 
-export const STORY_SCENES = [
-  { id: "scene-intro", number: "01", label: "Prologue" },
-  { id: "scene-about", number: "02", label: "About" },
-  { id: "scene-skills", number: "03", label: "Atelier" },
-  { id: "scene-projects", number: "04", label: "Gallery" },
-  { id: "scene-experience", number: "05", label: "Chronicle" },
-  { id: "scene-contact", number: "06", label: "Curtain Call" },
+export const CERTIFICATES_DATA = [
+  {
+    id: 1,
+    title: "Full Stack Web Development & Laravel",
+    issuer: "PT Air Consulting Group · AfterSchola",
+    date: "2026",
+    category: "Profesional",
+    image: "/Sertifikat/UNINUS_Sertifikat Magang PT AIR Consulting Group-AfterSchola (1)_page-0002.jpg",
+  },
+  {
+    id: 2,
+    title: "Magang & Studi Independen BISA AI",
+    issuer: "BISA AI",
+    date: "2024",
+    category: "Profesional",
+    image: "/Sertifikat/SERTIFIKAT MAGANG DAN STUDI INDEPENDEN BISA AI (1)_page-0001.jpg",
+  },
+  {
+    id: 3,
+    title: "Mentor Web Development",
+    issuer: "ICC 2025",
+    date: "2024",
+    category: "Profesional",
+    image: "/Sertifikat/Mentor.jpeg",
+  },
+  {
+    id: 4,
+    title: "Cyber Security International",
+    issuer: "International Cybersecurity Institute",
+    date: "2024",
+    category: "Keamanan Siber",
+    image: "/Sertifikat/CERTIFIKAT CYBER SEC INTERNATIONAL.jpeg",
+  },
+  {
+    id: 5,
+    title: "Digital Privacy in the Modern Age: Memperkuat Keamanan Sandi",
+    issuer: "Cybersecurity Academy",
+    date: "2024",
+    category: "Keamanan Siber",
+    image: "/Sertifikat/Digital_Privacy_in_the_Modern_Age___Memperkuat_Keamanan_Sandi.png",
+  },
+  {
+    id: 6,
+    title: "Keamanan Online untuk Pemula: Cara Efektif Melindungi Diri di Internet",
+    issuer: "Cyber Protection Institute",
+    date: "2024",
+    category: "Keamanan Siber",
+    image: "/Sertifikat/Keamanan_Online_untuk_Pemula__Cara_Efektif_Melindungi_Diri_di_Internet.png",
+  },
+  {
+    id: 7,
+    title: "Deteksi Topik Dalam Dokumen Menggunakan BERTopic",
+    issuer: "AI & NLP Academy",
+    date: "2024",
+    category: "AI & Kreatif",
+    image: "/Sertifikat/Deteksi_Topik_Dalam_Dokumen_Menggunakan_BERTopic.png",
+  },
+  {
+    id: 8,
+    title: "Machine Learning: Traditional vs Generative AI",
+    issuer: "Webinar & Pelatihan Daring", // TODO: sesuaikan penerbit
+    date: "2024", // TODO: sesuaikan tahun
+    category: "AI & Kreatif",
+    image: "/Sertifikat/Machine_Learning_Traditional_Vs_Generative_AI.png",
+  },
+  {
+    id: 9,
+    title: "Effective Short Video Creation with AI Tools",
+    issuer: "Content Creation Institute",
+    date: "2024",
+    category: "AI & Kreatif",
+    image: "/Sertifikat/Effective_Short_Video_Creation_with_Artificial_Intelligence_Tools__Image,_GIF,_Audio_AI.png",
+  },
+  {
+    id: 10,
+    title: "How UI/UX Impact Your Business",
+    issuer: "Design Excellence Center",
+    date: "2024",
+    category: "Desain & Produk",
+    image: "/Sertifikat/How_UIUX_Impact_Your_Business.png",
+  },
+  {
+    id: 11,
+    title: "Kolaborasi Beberapa Tools Desain untuk Membuat Sebuah Content",
+    issuer: "Design Tools Academy",
+    date: "2024",
+    category: "Desain & Produk",
+    image: "/Sertifikat/Kolaborasi_Beberapa_Tools_Desain_Untuk_Membuat_Sebuah_Content.png",
+  },
+  {
+    id: 12,
+    title: "Level Up Your Gamification",
+    issuer: "Webinar & Pelatihan Daring", // TODO: sesuaikan penerbit
+    date: "2024", // TODO: sesuaikan tahun
+    category: "Desain & Produk",
+    image: "/Sertifikat/Level_Up_Your_Gamification.png",
+  },
+  {
+    id: 13,
+    title: "Memaksimalkan Game dalam Mendukung Pembelajaran: Prosedur Pengembangan Game Edukasi",
+    issuer: "Webinar & Pelatihan Daring", // TODO: sesuaikan penerbit
+    date: "2024", // TODO: sesuaikan tahun
+    category: "Desain & Produk",
+    image: "/Sertifikat/Memaksimalkan_Game_dalam_Mendukung_Pembelajaran__Prosedur_Pengembangan_Game_Edukasi.png",
+  },
+  {
+    id: 14,
+    title: "Produktivitas 101 – Tools dan Tips Manajemen Tugas",
+    issuer: "Webinar & Pelatihan Daring", // TODO: sesuaikan penerbit
+    date: "2024", // TODO: sesuaikan tahun
+    category: "Soft Skills & Bahasa",
+    image: "/Sertifikat/Produktivitas_101_–_Tools_dan_Tips_Manajemen_Tugas.png",
+  },
+  {
+    id: 15,
+    title: "Adaptability and Resilience as Essential Soft Skills",
+    issuer: "Professional Development",
+    date: "2024",
+    category: "Soft Skills & Bahasa",
+    // Nama file asli memakai karakter non-breaking space sebelum kata "Skills"
+    image: "/Sertifikat/Adaptability_and_Resilience_as_Essential_Soft\u00A0Skills.png",
+  },
+  {
+    id: 16,
+    title: "English as a Career Catalyst: Empowering Professionals in the Global Workplace",
+    issuer: "Language Learning Academy",
+    date: "2024",
+    category: "Soft Skills & Bahasa",
+    image: "/Sertifikat/English_as_a_Career_Catalyst__Empowering_Professionals_in_the_Global_Workplace.png",
+  },
+  {
+    id: 17,
+    title: "Menyiapkan Pitch Deck dan Elevator Pitch Bahasa Inggris",
+    issuer: "Webinar & Pelatihan Daring", // TODO: sesuaikan penerbit
+    date: "2024", // TODO: sesuaikan tahun
+    category: "Soft Skills & Bahasa",
+    image: "/Sertifikat/Menyiapkan_Pitch_Deck_dan_Elevator_Pitch_Bahasa_Inggris.png",
+  },
+  {
+    id: 18,
+    title: "Upgrade Skillmu: Bahasa Asing sebagai Modal Menjadi Freelancer",
+    issuer: "Webinar & Pelatihan Daring", // TODO: sesuaikan penerbit
+    date: "2024", // TODO: sesuaikan tahun
+    category: "Soft Skills & Bahasa",
+    image: "/Sertifikat/Upgrade_Skillmu__Bahasa_Asing_sebagai_Modal_Menjadi_Freelancer.png",
+  },
 ];
+
+// Ubah path gambar menjadi URL aman (spasi, koma, en-dash, dsb.)
+export const certImageUrl = (path) => encodeURI(path);
+
+// Perjalanan waktu: pagi -> siang -> senja -> malam mengikuti scroll
+export const STORY_SCENES = [
+  { id: "scene-intro", number: "01", label: "Prologue", time: "07:00", period: "Pagi" },
+  { id: "scene-about", number: "02", label: "About", time: "09:30", period: "Pagi" },
+  { id: "scene-skills", number: "03", label: "Atelier", time: "12:00", period: "Siang" },
+  { id: "scene-projects", number: "04", label: "Gallery", time: "15:30", period: "Sore" },
+  { id: "scene-experience", number: "05", label: "Chronicle", time: "17:45", period: "Senja" },
+  { id: "scene-certificates", number: "06", label: "Laurels", time: "19:15", period: "Petang" },
+  { id: "scene-contact", number: "07", label: "Curtain Call", time: "21:30", period: "Malam" },
+];
+
+export const NIGHT_SCENE_START = 5;

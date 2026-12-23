@@ -6,8 +6,9 @@ import LoadingCurtain from "./components/theater/LoadingCurtain";
 import TheaterNavbar from "./components/theater/TheaterNavbar";
 import StorySections from "./components/theater/StorySections";
 import ProjectPlaybillModal from "./components/theater/ProjectPlaybillModal";
+import CertificateModal from "./components/theater/CertificateModal";
 import WebGLFallbackStage from "./components/theater/WebGLFallbackStage";
-import { PROJECTS_DATA, SKILL_TOTEMS } from "./utils/sectionData";
+import { CERTIFICATES_DATA, PROJECTS_DATA, SKILL_TOTEMS } from "./utils/sectionData";
 
 const TheaterCanvas = lazy(() => import("./components/theater/TheaterCanvas"));
 
@@ -15,17 +16,20 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function App() {
   const wrapperRef = useRef(null);
-  const scrollProgressRef = useRef(0);
+  const sceneFloatRef = useRef(0);
   const lenisRef = useRef(null);
 
   const [stageReady, setStageReady] = useState(false);
   const [activeSceneIndex, setActiveSceneIndex] = useState(0);
   const [selectedSkillId, setSelectedSkillId] = useState(SKILL_TOTEMS[0].id);
   const [activeProjectId, setActiveProjectId] = useState(null);
+  const [activeCertId, setActiveCertId] = useState(null);
   const [contactHighlight, setContactHighlight] = useState(false);
 
   const activeProject =
     PROJECTS_DATA.find((p) => p.id === activeProjectId) || null;
+  const activeCertificate =
+    CERTIFICATES_DATA.find((c) => c.id === activeCertId) || null;
 
   // Initialize Lenis Smooth Scroll + GSAP ScrollTrigger Choreography
   useEffect(() => {
@@ -49,19 +53,10 @@ export default function App() {
     gsap.ticker.lagSmoothing(0);
 
     const ctx = gsap.context(() => {
-      // Master 3D Journey Progress (0 -> 1)
-      ScrollTrigger.create({
-        trigger: wrapperRef.current,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: true,
-        onUpdate: (self) => {
-          scrollProgressRef.current = self.progress;
-        },
-      });
-
-      // Scene Index Tracking & Gentle Editorial Reveals
       const scenes = gsap.utils.toArray(".story-scene");
+      const lastIdx = scenes.length - 1;
+
+      // Map each contiguous section transition to exact sceneFloat (0 -> lastIdx)
       scenes.forEach((sceneEl, index) => {
         ScrollTrigger.create({
           trigger: sceneEl,
@@ -70,6 +65,23 @@ export default function App() {
           onEnter: () => setActiveSceneIndex(index),
           onEnterBack: () => setActiveSceneIndex(index),
         });
+
+        if (index < lastIdx) {
+          const isFirst = index === 0;
+          const isLastSegment = index === lastIdx - 1;
+          ScrollTrigger.create({
+            trigger: sceneEl,
+            start: isFirst ? "top top" : "top 40%",
+            endTrigger: scenes[index + 1],
+            end: isLastSegment ? "bottom bottom" : "top 40%",
+            scrub: true,
+            onUpdate: (self) => {
+              if (self.isActive) {
+                sceneFloatRef.current = index + self.progress;
+              }
+            },
+          });
+        }
 
         if (index > 0) {
           const cards = sceneEl.querySelectorAll(".story-reveal");
@@ -84,7 +96,7 @@ export default function App() {
                 ease: "power3.out",
                 scrollTrigger: {
                   trigger: sceneEl,
-                  start: "top 76%",
+                  start: "top 88%",
                   toggleActions: "play none none reverse",
                 },
               }
@@ -94,7 +106,6 @@ export default function App() {
       });
     }, wrapperRef);
 
-    // Refresh ScrollTrigger once custom editorial web fonts settle to avoid layout shift
     if (document.fonts?.ready) {
       document.fonts.ready.then(() => {
         ScrollTrigger.refresh();
@@ -109,16 +120,16 @@ export default function App() {
     };
   }, []);
 
-  // Pause smooth scrolling while Project Playbill modal is open
+  // Pause smooth scrolling while any modal is open
   useEffect(() => {
     const lenis = lenisRef.current;
     if (!lenis) return;
-    if (activeProjectId) {
+    if (activeProjectId || activeCertId) {
       lenis.stop();
     } else {
       lenis.start();
     }
-  }, [activeProjectId]);
+  }, [activeProjectId, activeCertId]);
 
   const handleNavigateScene = useCallback((sceneId) => {
     const target = document.getElementById(sceneId);
@@ -139,6 +150,12 @@ export default function App() {
     setTimeout(() => setContactHighlight(false), 1800);
   }, []);
 
+  const handleLayoutChange = useCallback(() => {
+    requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
+  }, []);
+
   return (
     <div
       ref={wrapperRef}
@@ -150,11 +167,12 @@ export default function App() {
       {/* Lazy-Loaded Fixed 3D Wooden Marionette & Miniature Stage World */}
       <Suspense fallback={<WebGLFallbackStage activeSceneIndex={activeSceneIndex} />}>
         <TheaterCanvas
-          scrollProgressRef={scrollProgressRef}
+          sceneFloatRef={sceneFloatRef}
           activeSceneIndex={activeSceneIndex}
           selectedSkillId={selectedSkillId}
           onSelectSkill={setSelectedSkillId}
           onSelectProject={setActiveProjectId}
+          onSelectCertificate={setActiveCertId}
           onPostboxInteract={handlePostboxInteract}
           onReady={handleStageReady}
         />
@@ -169,11 +187,13 @@ export default function App() {
         onNavigateScene={handleNavigateScene}
       />
 
-      {/* 6 Scroll-Driven Storytelling Scenes */}
+      {/* 7 Scroll-Driven Storytelling Scenes (Morning -> Afternoon -> Dusk -> Night) */}
       <StorySections
         selectedSkillId={selectedSkillId}
         onSelectSkill={setSelectedSkillId}
         onSelectProject={setActiveProjectId}
+        onSelectCertificate={setActiveCertId}
+        onLayoutChange={handleLayoutChange}
         contactHighlight={contactHighlight}
       />
 
@@ -181,6 +201,13 @@ export default function App() {
       <ProjectPlaybillModal
         project={activeProject}
         onClose={() => setActiveProjectId(null)}
+      />
+
+      {/* Interactive Certificate Gallery Lightbox Modal */}
+      <CertificateModal
+        certificate={activeCertificate}
+        onClose={() => setActiveCertId(null)}
+        onSelectCertificate={setActiveCertId}
       />
     </div>
   );
