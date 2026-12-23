@@ -1,32 +1,26 @@
 import React from "react";
-import { Send } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import GlassCard from "./GlassCard";
-import Button from "./Button";
+import { PERSONAL_INFO } from "../../utils/sectionData";
 
 export default function ContactSection() {
   return (
-    <section id="contact-section" className="scroll-mt-24">
-      <GlassCard className="p-8 sm:p-12" variant="glowing">
-        <div className="max-w-xl mx-auto text-center space-y-5">
-          <h2 className="font-heading font-bold text-3xl sm:text-4xl text-white">
-            Ready to Launch a Project?
-          </h2>
-          <p className="text-sm text-purple-200/70 leading-relaxed font-sans">
-            Whether you need custom Three.js visuals, an interactive web experience,
-            or senior frontend architecture, let's connect across the stars.
-          </p>
-          <div className="pt-2">
-            <Button
-              variant="primary"
-              size="lg"
-              icon={Send}
-              onClick={() => window.open("mailto:indra@example.com")}
-            >
-              Transmit Message
-            </Button>
-          </div>
-        </div>
-      </GlassCard>
-    </section>
+    <GlassCard className="flex flex-col gap-6 p-8 sm:flex-row sm:items-end sm:justify-between sm:p-10">
+      <div>
+        <p className="text-xs uppercase tracking-[0.25em] text-neutral-500">Kontak</p>
+        <h2 className="mt-3 font-heading text-2xl font-medium text-white sm:text-3xl">
+          Mari bangun sesuatu bersama.
+        </h2>
+        <p className="mt-3 max-w-xl text-sm leading-7 text-neutral-400">
+          Saya terbuka untuk diskusi mengenai proyek, kerja sama, atau peluang pengembangan web.
+        </p>
+      </div>
+      <a
+        href={`mailto:${PERSONAL_INFO.email}`}
+        className="inline-flex shrink-0 items-center gap-2 border-b border-white/30 pb-1 text-sm text-white hover:border-white"
+      >
+        Kirim email <ArrowUpRight className="w-4 h-4" />
+      </a>
+    </GlassCard>
   );
 }

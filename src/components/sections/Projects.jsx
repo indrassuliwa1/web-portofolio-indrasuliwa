@@ -1,107 +1,78 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { ExternalLink, Sparkles } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import SectionWrapper from "./SectionWrapper";
 import GlassCard from "../ui/GlassCard";
 import { GithubIcon } from "../ui/Icons";
 import { PROJECTS_DATA } from "../../utils/sectionData";
 
-const gridVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.14 },
-  },
+const grid = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.09 } },
 };
 
-const cardItemVariants = {
-  hidden: { opacity: 0, y: 35, scale: 0.94 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: { duration: 0.55, ease: "easeOut" },
-  },
+const card = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] } },
 };
 
 export default function Projects() {
   return (
     <SectionWrapper
       id="projects"
-      badge="Portofolio Proyek"
-      title="Proyek Pilihan"
-      subtitle="Kumpulan aplikasi web fungsional yang dibangun dengan React, Python Flask, dan ekosistem modern."
+      index="03"
+      eyebrow="Karya"
+      title="Proyek terpilih"
+      subtitle="Beberapa aplikasi yang saya bangun, mulai dari computer vision hingga platform web."
     >
       <motion.div
-        variants={gridVariants}
+        variants={grid}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, amount: 0.2 }}
-        className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto"
+        viewport={{ once: true, amount: 0.1 }}
+        className="grid gap-6 md:grid-cols-2"
       >
         {PROJECTS_DATA.map((proj) => (
-          <motion.div key={proj.id} variants={cardItemVariants}>
-            <GlassCard variant="interactive" className="h-full flex flex-col justify-between overflow-hidden group">
+          <motion.div key={proj.id} variants={card}>
+            <GlassCard className="flex h-full flex-col justify-between p-6">
               <div>
-                {/* Project Image Thumbnail */}
-                <div className="relative w-full h-48 overflow-hidden bg-purple-950/40 border-b border-white/10">
-                  <img
-                    src={proj.image}
-                    alt={proj.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    loading="lazy"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#2D1B4E]/80 via-transparent to-transparent pointer-events-none" />
-                  <div className="absolute top-3 right-3 flex items-center gap-1 text-[11px] font-semibold text-cyan-300 bg-black/60 border border-cyan-500/30 px-2 py-0.5 rounded-full backdrop-blur-sm">
-                    <Sparkles className="w-3 h-3" />
-                    <span>Featured</span>
-                  </div>
+                <div className="flex items-center justify-between gap-4 text-xs uppercase tracking-widest text-neutral-600">
+                  <span>{proj.category}</span>
+                  <span>{proj.year}</span>
                 </div>
 
-                {/* Content */}
-                <div className="p-6">
-                  <h3 className="font-heading font-bold text-xl text-white mb-2 group-hover:text-purple-300 transition-colors">
-                    {proj.title}
-                  </h3>
+                <h3 className="mt-4 font-heading text-xl font-medium text-white">{proj.title}</h3>
+                <p className="mt-3 text-sm leading-7 text-neutral-400">{proj.description}</p>
 
-                  <p className="text-xs sm:text-sm text-purple-200/80 mb-5 leading-relaxed font-sans">
-                    {proj.description}
-                  </p>
-
-                  {/* Tech Stack Tags */}
-                  <div className="flex flex-wrap gap-1.5 mb-2">
-                    {proj.technologies.map((tech) => (
-                      <span
-                        key={tech}
-                        className="text-xs px-2.5 py-1 rounded-lg bg-white/5 border border-white/5 text-purple-200/90 font-mono"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {proj.technologies.map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-md border border-white/10 px-2.5 py-1 text-xs text-neutral-400"
+                    >
+                      {tech}
+                    </span>
+                  ))}
                 </div>
               </div>
 
-              {/* Action Buttons: Live Demo & GitHub Repo */}
-              <div className="p-6 pt-0 border-t border-white/10 mt-auto flex items-center justify-between gap-3 pt-4">
+              <div className="mt-7 flex items-center gap-6 border-t border-white/10 pt-4 text-sm">
                 <a
                   href={proj.githubUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-white text-xs font-medium transition-all"
+                  className="inline-flex items-center gap-2 text-neutral-400 hover:text-white"
                 >
                   <GithubIcon className="w-4 h-4" />
-                  <span>GitHub Repo</span>
+                  Source
                 </a>
-
                 <a
                   href={proj.liveUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-purple-600/40 hover:bg-purple-600/60 border border-purple-400/40 text-white text-xs font-medium transition-all shadow-sm"
+                  className="inline-flex items-center gap-1 text-neutral-400 hover:text-white"
                 >
-                  <span>Live Demo</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
+                  Live <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
               </div>
             </GlassCard>

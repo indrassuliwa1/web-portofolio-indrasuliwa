@@ -1,59 +1,58 @@
 import React from "react";
-import { User, Layers } from "lucide-react";
 import SectionWrapper from "./SectionWrapper";
-import GlassCard from "../ui/GlassCard";
-import IDCard from "../ui/IDCard";
 import { ABOUT_DATA } from "../../utils/sectionData";
 
 export default function About() {
   return (
     <SectionWrapper
       id="about"
-      badge="Tentang Saya"
-      title="Profil & Dedikasi"
-      subtitle="Fokus pada rekayasa perangkat lunak modern, performa tinggi, dan solusi web fungsional."
-      initial={{ opacity: 0, y: 50 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.7, ease: "easeOut" }}
+      index="01"
+      eyebrow="Tentang"
+      title="Profil singkat"
+      subtitle="Pendekatan saya dalam membangun perangkat lunak web."
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch max-w-6xl mx-auto">
-        {/* Main Bio Card */}
-        <GlassCard className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between" variant="interactive">
-          <div className="space-y-4">
-            <div className="w-10 h-10 rounded-xl bg-purple-600/30 border border-purple-400/40 flex items-center justify-center text-purple-300">
-              <User className="w-5 h-5" />
-            </div>
-            <h3 className="font-heading font-bold text-xl sm:text-2xl text-white">
-              Full Stack Web Developer
-            </h3>
-            <p className="text-sm sm:text-base text-purple-200/85 leading-relaxed font-sans">
-              {ABOUT_DATA.bio}
-            </p>
+      <div className="grid gap-12 md:grid-cols-12">
+        <div className="md:col-span-7">
+          <div className="space-y-5 text-[15px] leading-8 text-neutral-300">
+            {ABOUT_DATA.bio.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
           </div>
 
-          {/* Hard Skills */}
-          <div className="pt-6 mt-6 border-t border-white/10">
-            <div className="flex items-center gap-1.5 text-xs text-purple-300/70 mb-3 font-medium">
-              <Layers className="w-3.5 h-3.5" />
-              <span>Hard Skills & Keahlian Teknis:</span>
-            </div>
-            <div className="flex flex-wrap gap-2">
+          <h3 className="mt-10 text-xs uppercase tracking-[0.2em] text-neutral-500">Area fokus</h3>
+          <ul className="mt-4 space-y-3">
+            {ABOUT_DATA.focus.map((point) => (
+              <li key={point} className="flex gap-3 text-sm leading-relaxed text-neutral-400">
+                <span className="mt-2 h-px w-4 shrink-0 bg-white/30" />
+                {point}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="space-y-10 md:col-span-5">
+          <div>
+            <h3 className="text-xs uppercase tracking-[0.2em] text-neutral-500">Pendidikan</h3>
+            <p className="mt-4 font-heading text-lg font-medium text-white">
+              {ABOUT_DATA.education.degree}
+            </p>
+            <p className="mt-1 text-sm text-neutral-400">{ABOUT_DATA.education.campus}</p>
+            <p className="mt-1 text-sm text-neutral-600">IPK {ABOUT_DATA.education.gpa}</p>
+          </div>
+
+          <div>
+            <h3 className="text-xs uppercase tracking-[0.2em] text-neutral-500">Keahlian</h3>
+            <div className="mt-4 flex flex-wrap gap-2">
               {ABOUT_DATA.skills.map((skill) => (
                 <span
                   key={skill}
-                  className="text-xs px-3 py-1.5 rounded-xl bg-purple-950/60 border border-purple-500/25 text-purple-100 font-mono shadow-sm"
+                  className="rounded-md border border-white/10 px-2.5 py-1 text-xs text-neutral-300"
                 >
                   {skill}
                 </span>
               ))}
             </div>
           </div>
-        </GlassCard>
-
-        {/* ID Card */}
-        <div className="lg:col-span-5 flex items-center justify-center">
-          <IDCard />
         </div>
       </div>
     </SectionWrapper>

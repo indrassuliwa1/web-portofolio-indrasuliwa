@@ -1,17 +1,20 @@
+// ============================================================================
+// PORTFOLIO CONTENT CONFIGURATION
+// Edit data di bawah ini dengan mudah untuk mengganti informasi personal,
+// daftar keahlian, proyek, pengalaman, maupun sertifikasi.
+// ============================================================================
+
 export const PERSONAL_INFO = {
   name: "Indra Suliwa",
-  headline: "Hai, Saya Indra Suliwa.",
-  typewriterRoles: [
-    "Frontend Developer",
-    1800,
-    "Machine Learning Enthusiast",
-    1800,
-    "Cyber Security Enthusiast",
-    1800,
-    "Full Stack Developer",
-    1800,
-  ],
-  subtitle: "Fresh graduate Teknik Informatika. Mengubah ide menjadi aplikasi web yang interaktif, fungsional, dan efisien.",
+  headline: "Indra Suliwa",
+  role: "Creative Developer & Full Stack Software Engineer",
+  shortRole: "Full Stack Developer",
+  prologueQuote:
+    "Setiap baris kode adalah benang halus yang menggerakkan ide menjadi pengalaman nyata yang hidup, hangat, dan bermakna.",
+  subtitle:
+    "Merancang dan membangun aplikasi web yang andal, mudah dipelihara, dan berorientasi pada manusia—memadukan ketelitian rekayasa perangkat lunak dengan rasa artistik menggunakan React, Laravel, dan Python.",
+  location: "Bandung, Indonesia",
+  availability: "Open for collaborations & roles",
   email: "indrasuliwa45@gmail.com",
   phone: "+62 895339559424",
   phoneRaw: "62895339559424",
@@ -20,119 +23,202 @@ export const PERSONAL_INFO = {
 };
 
 export const ABOUT_DATA = {
-  bio: "Saya adalah lulusan S1 Teknik Informatika dari Universitas Islam Nusantara di Bandung dengan minat besar di bidang Web Development dan Full Stack Development. Saya memiliki pengalaman mengembangkan aplikasi menggunakan Laravel, PHP, MySQL, JavaScript, ReactJS, serta membuat modul pembelajaran interaktif.",
+  chapterTitle: "Sebuah Perjalanan dari Rasa Ingin Tahu",
+  bio: [
+    "Lulusan S1 Teknik Informatika dari Universitas Islam Nusantara, Bandung. Perjalanan saya dimulai dari ketertarikan sederhana melihat bagaimana logika di balik layar mampu membentuk antarmuka yang menyentuh keseharian pengguna.",
+    "Dari membangun antarmuka interaktif dengan React, merancang arsitektur layanan dengan Laravel dan database relasional, hingga mengeksplorasi Computer Vision serta keamanan siber—saya percaya perangkat lunak terbaik lahir dari keseimbangan antara struktur yang rapi dan empati pada pengguna.",
+  ],
+  focus: [
+    "Frontend Craft — Antarmuka responsif, ekspresif, dan aksesibel dengan React",
+    "Backend & Data — Arsitektur REST API dengan Laravel, PHP, MySQL & PostgreSQL",
+    "Software Quality — Kode terstruktur, performa terukur, dan dokumentasi bersih",
+  ],
   skills: [
-    "JavaScript",
-    "Python",
     "React",
-    "MySQL",
-    "PHP",
+    "JavaScript",
     "Laravel",
+    "PHP",
+    "Python",
+    "MySQL",
+    "PostgreSQL",
     "HTML",
     "CSS",
-    "PostgreSQL",
   ],
   education: {
     campus: "Universitas Islam Nusantara",
     degree: "S1 Teknik Informatika",
     gpa: "3.83 / 4.00",
+    location: "Bandung",
   },
 };
 
-export const EXPERIENCE_DATA = [
+export const SKILL_TOTEMS = [
   {
-    company: "PT Air Consulting Group",
-    role: "Full Stack Developer Intern",
-    period: "Agustus 2025 - Desember 2025",
-    description: "Mengembangkan aplikasi web dengan Laravel, React, dan PHP. Mengembangkan game edukasi dan modul interaktif.",
-    technologies: ["Laravel", "React", "PHP", "MySQL"],
+    id: "programming",
+    actNumber: "I",
+    title: "Programming Core",
+    artifactName: "The Brass Pendulum",
+    color: "#8C6548",
+    summary: "Fondasi bahasa pemrograman untuk logika aplikasi, otomasi, dan pemrosesan data.",
+    items: ["JavaScript (ES6+)", "PHP", "Python", "SQL", "HTML5", "CSS3"],
   },
   {
-    company: "BISA AI Academy",
-    role: "MSIB Studi Independen",
-    period: "Agustus 2024 - Desember 2024",
-    description: "Studi Cyber Security dan pengembangan berbagai aplikasi ReactJS & Python.",
-    technologies: ["ReactJS", "Python", "Cyber Security", "REST API"],
+    id: "frontend",
+    actNumber: "II",
+    title: "Frontend & Interactive UI",
+    artifactName: "The Optical Prism",
+    color: "#4B6478",
+    summary: "Membangun antarmuka modern yang halus, responsif, dan imersif di berbagai layar.",
+    items: ["React", "Tailwind CSS", "Three.js", "GSAP", "Framer Motion", "Flutter"],
   },
   {
-    company: "Himpunan Teknik Informatika (ICC 2025)",
-    role: "Mentor Coding",
-    period: "Agustus 2025",
-    description: "Membimbing peserta dalam pembuatan website menggunakan JavaScript.",
-    technologies: ["JavaScript", "HTML5", "CSS3", "Web Mentoring"],
-  },
-];
-
-export const CERTIFICATIONS_DATA = [
-  {
-    id: "cert-1",
-    title: "Cyber Security & AI Specialization",
-    issuer: "BISA AI Academy (MSIB Kampus Merdeka)",
-    date: "Desember 2024",
-    credentialId: "BISA-AI-CS-2024",
-    image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800&auto=format&fit=crop&q=80",
+    id: "backend",
+    actNumber: "III",
+    title: "Backend & Database",
+    artifactName: "The Clockwork Gears",
+    color: "#9E4B3B",
+    summary: "Merancang layanan server, autentikasi, integrasi API, dan skema penyimpanan relasional.",
+    items: ["Laravel", "RESTful API", "MySQL", "PostgreSQL", "Architecture MVC"],
   },
   {
-    id: "cert-2",
-    title: "Full Stack Web Development & Laravel",
-    issuer: "PT Air Consulting Group",
-    date: "Desember 2025",
-    credentialId: "ACG-FS-2025",
-    image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&auto=format&fit=crop&q=80",
+    id: "ai-ml",
+    actNumber: "IV",
+    title: "AI, Vision & IoT",
+    artifactName: "The Botanical Lens",
+    color: "#5C7A58",
+    summary: "Integrasi model kecerdasan buatan dan computer vision ke dalam produk aplikatif.",
+    items: ["Computer Vision", "MobileNetV3", "BERTopic NLP", "AI Integration", "IoT Telemetry"],
   },
   {
-    id: "cert-3",
-    title: "Mentor Coding Web Development",
-    issuer: "Himpunan Teknik Informatika (ICC)",
-    date: "Agustus 2025",
-    credentialId: "ICC-MENTOR-2025",
-    image: "https://images.unsplash.com/photo-1531482615713-2afd69097998?w=800&auto=format&fit=crop&q=80",
-  },
-  {
-    id: "cert-4",
-    title: "S1 Teknik Informatika (IPK 3.83)",
-    issuer: "Universitas Islam Nusantara",
-    date: "2025",
-    credentialId: "UNINUS-TI-383",
-    image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800&auto=format&fit=crop&q=80",
+    id: "security",
+    actNumber: "V",
+    title: "Cybersecurity & Quality",
+    artifactName: "The Guardian Astrolabe",
+    color: "#B5893E",
+    summary: "Kesadaran keamanan aplikasi, privasi digital, serta praktik kode yang aman dan bersih.",
+    items: ["Cyber Security", "Web App Hardening", "Digital Privacy", "Git Workflow"],
   },
 ];
 
 export const PROJECTS_DATA = [
   {
-    id: "Tomatocare AI",
+    id: "tomatocare-ai",
+    act: "No. 01",
     title: "Tomatocare AI",
-    description: "Sistem monitoring kelembapan dan sensor suhu berbasis IoT dengan visualisasi data real-time.",
-    technologies: ["MobileNetV3", "Flutter", "Computer Vision"],
-    image: "project/project 1.png",
+    category: "Computer Vision & IoT",
+    year: "2025",
+    color: "#5C7A58",
+    description:
+      "Sistem pemantauan kelembapan dan suhu berbasis IoT dengan visualisasi data real-time serta deteksi penyakit tanaman tomat menggunakan arsitektur Computer Vision MobileNetV3.",
+    story:
+      "Dirancang untuk menjembatani sensor lapangan dengan diagnosis visual instan pada perangkat mobile agar petani dapat mengambil tindakan lebih cepat.",
+    technologies: ["MobileNetV3", "Flutter", "Computer Vision", "IoT"],
     liveUrl: "https://portal-download-apk.vercel.app/",
     githubUrl: "https://github.com/indrassuliwa1",
   },
   {
-    id: "CV Analyze",
+    id: "cv-analyze",
+    act: "No. 02",
     title: "CV Analyze with AI",
-    description: "Platform e-commerce perikanan terintegrasi dengan perhitungan ongkos kirim via API RajaOngkir.",
-    technologies: ["ReactJS", "API RajaOngkir", "Tailwind CSS"],
-    image: "project/project2.png",
+    category: "AI Web Application",
+    year: "2025",
+    color: "#4B6478",
+    description:
+      "Platform analisis curriculum vitae berbasis AI untuk membantu penyaringan, ekstraksi kompetensi, dan penilaian kecocokan kandidat secara otomatis.",
+    story:
+      "Mempercepat proses peninjauan dokumen rekrutmen dengan antarmuka web yang ringkas dan umpan balik terstruktur.",
+    technologies: ["ReactJS", "AI Analysis", "Tailwind CSS"],
     liveUrl: "https://cv-analyze-delta.vercel.app/",
     githubUrl: "https://github.com/indrassuliwa1",
   },
   {
-    id: "Taekwondo",
+    id: "taekwondo",
+    act: "No. 03",
     title: "Website Taekwondo",
-    description: "Aplikasi penguji kekuatan kata sandi berbasis keamanan siber dengan algoritma entropi.",
-    technologies: ["ReactJS", "Python", "Cyber Security"],
-    image: "project/project3.png",
+    category: "Community Web Platform",
+    year: "2024",
+    color: "#9E4B3B",
+    description:
+      "Platform digital klub taekwondo untuk pengelolaan anggota, jadwal latihan rutin, dan pusat informasi kejuaraan dalam satu ekosistem terpadu.",
+    story:
+      "Menghadirkan identitas digital yang rapi dan mudah diakses bagi pengurus, pelatih, maupun atlet klub.",
+    technologies: ["ReactJS", "Responsive UI", "Web Development"],
     liveUrl: "https://web-taekwondo-sigma.vercel.app/",
     githubUrl: "https://github.com/indrassuliwa1",
   },
   {
-    id: "interactive-todo-list",
+    id: "todo-list",
+    act: "No. 04",
     title: "Interactive To-Do List",
-    description: "Aplikasi manajemen tugas produktivitas dengan antarmuka dinamis dan persistensi lokal.",
+    category: "Productivity Craft",
+    year: "2024",
+    color: "#B5893E",
+    description:
+      "Aplikasi manajemen tugas harian dengan transisi mikro yang ekspresif dan persistensi data lokal secara instan di peramban.",
+    story:
+      "Eksplorasi interaksi antarmuka yang terasa ringan, taktil, dan bebas distraksi untuk mengatur prioritas harian.",
     technologies: ["ReactJS", "Local Storage", "Framer Motion"],
-    image: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=600&auto=format&fit=crop&q=80",
-    liveUrl: "https://example.com/interactive-todo",
+    liveUrl: "https://github.com/indrassuliwa1",
     githubUrl: "https://github.com/indrassuliwa1",
   },
+];
+
+export const EXPERIENCE_DATA = [
+  {
+    id: "air-consulting",
+    chapter: "Babak III",
+    company: "PT Air Consulting Group",
+    role: "Full Stack Developer Intern",
+    type: "Internship",
+    period: "Agustus 2025 — Desember 2025",
+    description:
+      "Mengembangkan aplikasi web end-to-end menggunakan Laravel, React, dan PHP—termasuk perancangan game edukasi serta modul pembelajaran interaktif.",
+    technologies: ["Laravel", "React", "PHP", "MySQL"],
+  },
+  {
+    id: "himatif",
+    chapter: "Babak II",
+    company: "Himpunan Teknik Informatika",
+    role: "Mentor Coding",
+    type: "Organization & Mentoring",
+    period: "Agustus 2025",
+    description:
+      "Membimbing mahasiswa dan peserta pelatihan dalam merancang struktur halaman, logika interaktif, serta membangun website modern dari dasar.",
+    technologies: ["JavaScript", "HTML5", "CSS3"],
+  },
+  {
+    id: "bisa-ai",
+    chapter: "Babak I",
+    company: "BISA AI Academy",
+    role: "MSIB Studi Independen",
+    type: "Independent Study",
+    period: "Agustus 2024 — Desember 2024",
+    description:
+      "Mendalami keamanan siber serta membangun proyek aplikasi kolaboratif menggunakan ReactJS, Python, dan arsitektur REST API.",
+    technologies: ["ReactJS", "Python", "Cyber Security", "REST API"],
+  },
+];
+
+export const CERTIFICATES_DATA = [
+  { id: 1, title: "Full Stack Web Development & Laravel", issuer: "PT Air Consulting Group", date: "2026" },
+  { id: 2, title: "Cyber Security International", issuer: "International Cybersecurity Institute", date: "2024" },
+  { id: 3, title: "Magang & Studi Independen BISA AI", issuer: "BISA AI", date: "2024" },
+  { id: 4, title: "Mentor Web Development", issuer: "ICC 2025", date: "2024" },
+  { id: 5, title: "Deteksi Topik Dalam Dokumen Menggunakan BERTopic", issuer: "AI & NLP Academy", date: "2024" },
+  { id: 6, title: "How UI/UX Impact Your Business", issuer: "Design Excellence Center", date: "2024" },
+  { id: 7, title: "Digital Privacy in the Modern Age", issuer: "Cybersecurity Academy", date: "2024" },
+  { id: 8, title: "Adaptability and Resilience as Essential Soft Skills", issuer: "Professional Development", date: "2024" },
+  { id: 9, title: "Effective Short Video Creation with AI Tools", issuer: "Content Creation Institute", date: "2024" },
+  { id: 10, title: "English as a Career Catalyst", issuer: "Language Learning Academy", date: "2024" },
+  { id: 11, title: "Keamanan Online untuk Pemula", issuer: "Cyber Protection Institute", date: "2024" },
+  { id: 12, title: "Kolaborasi Beberapa Tools Desain", issuer: "Design Tools Academy", date: "2024" },
+];
+
+export const STORY_SCENES = [
+  { id: "scene-intro", number: "01", label: "Prologue" },
+  { id: "scene-about", number: "02", label: "About" },
+  { id: "scene-skills", number: "03", label: "Atelier" },
+  { id: "scene-projects", number: "04", label: "Gallery" },
+  { id: "scene-experience", number: "05", label: "Chronicle" },
+  { id: "scene-contact", number: "06", label: "Curtain Call" },
 ];

@@ -2,52 +2,49 @@ import React from "react";
 import { motion } from "framer-motion";
 import { cn } from "../../utils/cn";
 
+const reveal = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } },
+};
+
 export default function SectionWrapper({
   id,
-  children,
-  className = "",
-  badge,
+  index,
+  eyebrow,
   title,
   subtitle,
-  initial = { opacity: 0, y: 30 },
-  whileInView = { opacity: 1, y: 0 },
-  animate,
-  viewport = { once: true, amount: 0.2 },
-  transition = { duration: 0.6, ease: "easeOut" },
-  variants,
+  children,
+  className = "",
   ...props
 }) {
   return (
     <motion.section
       id={id}
-      initial={variants ? "hidden" : initial}
-      whileInView={variants ? "visible" : whileInView}
-      animate={animate}
-      viewport={viewport}
-      transition={transition}
-      variants={variants}
-      className={cn("relative scroll-mt-24 py-12 md:py-16", className)}
+      variants={reveal}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.1 }}
+      className={cn("scroll-mt-24 border-t border-white/10 py-16 md:py-24", className)}
       {...props}
     >
-      {(badge || title || subtitle) && (
-        <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
-          {badge && (
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-900/40 border border-purple-400/30 text-purple-200 text-xs font-medium">
-              <span>{badge}</span>
-            </div>
-          )}
-          {title && (
-            <h2 className="font-heading font-bold text-3xl sm:text-4xl text-white">
-              {title}
-            </h2>
-          )}
+      <div className="mb-12 grid gap-5 md:mb-16 md:grid-cols-12">
+        <div className="flex items-center gap-3 md:col-span-3">
+          {index && <span className="font-mono text-xs text-neutral-600">{index}</span>}
+          <span className="h-px w-8 bg-white/20" />
+          <p className="text-xs uppercase tracking-[0.2em] text-neutral-500">{eyebrow}</p>
+        </div>
+        <div className="space-y-3 md:col-span-9">
+          <h2 className="font-heading text-3xl font-semibold tracking-tight text-white md:text-4xl">
+            {title}
+          </h2>
           {subtitle && (
-            <p className="text-sm sm:text-base text-purple-200/70 font-sans">
+            <p className="max-w-2xl text-sm leading-relaxed text-neutral-400 md:text-base">
               {subtitle}
             </p>
           )}
         </div>
-      )}
+      </div>
+
       {children}
     </motion.section>
   );

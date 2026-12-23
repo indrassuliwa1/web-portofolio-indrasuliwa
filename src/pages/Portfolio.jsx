@@ -1,6 +1,5 @@
 import React, { useState, useMemo } from "react";
-import { motion } from "framer-motion";
-import { Sparkles, Filter, Layers } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
 import SearchBar from "../components/ui/SearchBar";
 import ProjectCard from "../components/ui/ProjectCard";
 import ContactSection from "../components/ui/ContactSection";
@@ -9,12 +8,12 @@ import { PORTFOLIO_PROJECTS, CATEGORIES } from "../utils/portfolioData";
 
 export default function Portfolio() {
   const [searchQuery, setSearchQuery] = useState("");
-  const [activeCategory, setActiveCategory] = useState("All Missions");
+  const [activeCategory, setActiveCategory] = useState("Semua");
   const debouncedSearch = useDebounce(searchQuery, 200);
 
   const projects = useMemo(() => {
     return PORTFOLIO_PROJECTS.filter((p) => {
-      const matchCat = activeCategory === "All Missions" || p.category === activeCategory;
+      const matchCat = activeCategory === "Semua" || p.category === activeCategory;
       const q = debouncedSearch.toLowerCase().trim();
       const matchQuery =
         !q ||
@@ -26,57 +25,62 @@ export default function Portfolio() {
   }, [debouncedSearch, activeCategory]);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-16 pb-20">
-      {/* Portfolio Header */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
+    <div className="mx-auto max-w-6xl px-5 pb-24 sm:px-8">
+      <motion.header
+        initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className="text-center max-w-3xl mx-auto space-y-4 pt-4"
+        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        className="border-b border-white/10 py-16 md:py-24"
       >
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-900/40 border border-purple-400/30 text-purple-200 text-xs">
-          <Layers className="w-3.5 h-3.5 text-purple-300" />
-          <span>Full Constellation Archive</span>
-        </div>
-        <h1 className="font-heading font-bold text-4xl sm:text-5xl text-white">
-          All Galactic Works & Projects
+        <p className="text-xs uppercase tracking-[0.25em] text-neutral-500">Arsip Proyek</p>
+        <h1 className="mt-5 font-heading text-4xl font-semibold tracking-tight text-white md:text-5xl">
+          Semua Proyek
         </h1>
-        <p className="text-sm sm:text-base text-purple-200/70">
-          Browse through all open-source repositories, interactive WebGL experiments, and client applications.
+        <p className="mt-4 max-w-2xl text-sm leading-7 text-neutral-400 md:text-base">
+          Kumpulan aplikasi, eksperimen, dan alat yang saya kembangkan. Gunakan pencarian atau
+          filter untuk menemukan proyek yang relevan.
         </p>
-      </motion.div>
+      </motion.header>
 
-      {/* Filter and Search Bar */}
-      <div className="space-y-6">
-        <SearchBar
-          value={searchQuery}
-          onChange={setSearchQuery}
-          placeholder="Search by keywords, tags (e.g. Three.js, React), or title..."
-        />
-
-        <div className="flex flex-wrap items-center justify-center gap-2">
-          {CATEGORIES.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setActiveCategory(cat)}
-              className={`px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all cursor-pointer ${
-                activeCategory === cat
-                  ? "bg-purple-600 text-white shadow-md shadow-purple-600/30 border border-purple-400/40"
-                  : "bg-white/5 text-purple-200/70 hover:bg-white/10 hover:text-white border border-white/5"
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
+      <section className="space-y-10 py-12">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+          <SearchBar
+            value={searchQuery}
+            onChange={setSearchQuery}
+            placeholder="Cari proyek, teknologi, atau kata kunci..."
+          />
+          <div className="flex flex-wrap justify-center gap-2 lg:justify-end">
+            {CATEGORIES.map((cat) => (
+              <motion.button
+                key={cat}
+                whileTap={{ scale: 0.97 }}
+                onClick={() => setActiveCategory(cat)}
+                className={`cursor-pointer rounded-md border px-3.5 py-1.5 text-xs transition-colors ${
+                  activeCategory === cat
+                    ? "border-white/30 bg-white text-black"
+                    : "border-white/10 text-neutral-400 hover:border-white/25 hover:text-white"
+                }`}
+              >
+                {cat}
+              </motion.button>
+            ))}
+          </div>
         </div>
-      </div>
 
-      {/* Projects Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {projects.map((proj, idx) => (
-          <ProjectCard key={proj.id} project={proj} index={idx} />
-        ))}
-      </div>
+        <motion.div layout className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <AnimatePresence mode="popLayout">
+            {projects.map((proj) => (
+              <ProjectCard key={proj.id} project={proj} />
+            ))}
+          </AnimatePresence>
+        </motion.div>
+
+        {projects.length === 0 && (
+          <p className="py-16 text-center text-sm text-neutral-500">
+            Tidak ada proyek yang cocok dengan pencarian Anda.
+          </p>
+        )}
+      </section>
 
       <ContactSection />
     </div>

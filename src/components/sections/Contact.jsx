@@ -1,113 +1,71 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Mail, Phone, Send, MessageSquare, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import SectionWrapper from "./SectionWrapper";
-import GlassCard from "../ui/GlassCard";
-import Button from "../ui/Button";
-import { LinkedinIcon } from "../ui/Icons";
+import { GithubIcon, LinkedinIcon } from "../ui/Icons";
 import { PERSONAL_INFO } from "../../utils/sectionData";
 
-const elasticPopVariant = {
-  hidden: { opacity: 0, scale: 0.85, y: 50 },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    y: 0,
-    transition: {
-      type: "spring",
-      stiffness: 100,
-      damping: 12,
-    },
-  },
-};
+const whatsappUrl = `https://wa.me/${PERSONAL_INFO.phoneRaw}?text=Halo%20Indra%20Suliwa,%20saya%20tertarik%20dengan%20portofolio%20Anda.`;
+
+const channels = [
+  ["Email", PERSONAL_INFO.email, `mailto:${PERSONAL_INFO.email}`],
+  ["LinkedIn", "linkedin.com/in/indrasuliwa", PERSONAL_INFO.linkedin],
+  ["GitHub", "github.com/indrassuliwa1", PERSONAL_INFO.github],
+  ["WhatsApp", PERSONAL_INFO.phone, whatsappUrl],
+];
 
 export default function Contact() {
-  const whatsappUrl = `https://wa.me/${PERSONAL_INFO.phoneRaw}?text=Halo%20Indra%20Suliwa,%20saya%20tertarik%20dengan%20portofolio%20Anda.`;
-
   return (
     <SectionWrapper
       id="contact"
-      badge="Kontak"
-      title="Mari Terhubung"
-      subtitle="Terbuka untuk peluang kerja Full Stack Developer, kolaborasi proyek, dan konsultasi teknologi web."
+      index="05"
+      eyebrow="Kontak"
+      title="Mari berdiskusi"
+      subtitle="Terbuka untuk peluang kerja, kolaborasi proyek, dan pertukaran ide seputar pengembangan web."
     >
       <motion.div
-        variants={elasticPopVariant}
-        initial="hidden"
-        whileInView="visible"
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
-        className="max-w-3xl mx-auto"
+        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        className="grid gap-12 md:grid-cols-12"
       >
-        <GlassCard className="p-8 sm:p-10 space-y-8" variant="glowing">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {/* Email Card */}
-            <a
-              href={`mailto:${PERSONAL_INFO.email}`}
-              className="p-5 rounded-xl bg-purple-950/50 border border-white/10 hover:border-purple-400/40 hover:bg-purple-900/40 transition-all group flex items-start gap-4"
-            >
-              <div className="w-10 h-10 rounded-lg bg-purple-600/20 border border-purple-400/30 flex items-center justify-center text-purple-300 group-hover:scale-105 transition-transform shrink-0">
-                <Mail className="w-5 h-5" />
-              </div>
-              <div className="min-w-0">
-                <div className="text-xs text-purple-300/60 uppercase font-mono">Email Pribadi</div>
-                <div className="font-heading font-semibold text-white text-sm sm:text-base truncate group-hover:text-purple-300 transition-colors">
-                  {PERSONAL_INFO.email}
-                </div>
-              </div>
-            </a>
+        <div className="md:col-span-7">
+          <p className="max-w-lg text-lg leading-8 text-neutral-300">
+            Jika Anda mencari pengembang yang teliti, komunikatif, dan berfokus pada kualitas,
+            saya dengan senang hati akan mendengar tentang proyek Anda.
+          </p>
+          <a
+            href={`mailto:${PERSONAL_INFO.email}`}
+            className="group mt-8 inline-flex items-center gap-2 border-b border-white/30 pb-1 font-heading text-xl font-medium text-white hover:border-white sm:text-2xl"
+          >
+            {PERSONAL_INFO.email}
+            <ArrowUpRight className="w-5 h-5" />
+          </a>
+        </div>
 
-            {/* Phone / WhatsApp Card */}
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="p-5 rounded-xl bg-purple-950/50 border border-white/10 hover:border-cyan-400/40 hover:bg-purple-900/40 transition-all group flex items-start gap-4"
-            >
-              <div className="w-10 h-10 rounded-lg bg-cyan-950/60 border border-cyan-500/30 flex items-center justify-center text-cyan-400 group-hover:scale-105 transition-transform shrink-0">
-                <Phone className="w-5 h-5" />
-              </div>
-              <div className="min-w-0">
-                <div className="text-xs text-purple-300/60 uppercase font-mono">Telepon & WhatsApp</div>
-                <div className="font-heading font-semibold text-white text-sm sm:text-base group-hover:text-cyan-300 transition-colors">
-                  {PERSONAL_INFO.phone}
-                </div>
-              </div>
-            </a>
-          </div>
-
-          {/* Action CTAs */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-white/10">
-            <a
-              href={PERSONAL_INFO.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-2 text-sm text-purple-200/80 hover:text-white transition-colors"
-            >
-              <LinkedinIcon className="w-4 h-4 text-cyan-400" />
-              <span>linkedin.com/in/indrasuliwa</span>
-              <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />
-            </a>
-
-            <div className="flex items-center gap-3">
-              <Button
-                variant="glass"
-                size="md"
-                icon={MessageSquare}
-                onClick={() => window.open(whatsappUrl, "_blank")}
+        <div className="md:col-span-5">
+          <dl className="border-t border-white/10">
+            {channels.map(([label, value, href]) => (
+              <a
+                key={label}
+                href={href}
+                target={href.startsWith("http") ? "_blank" : undefined}
+                rel="noreferrer"
+                className="group flex items-center justify-between gap-4 border-b border-white/10 py-4"
               >
-                WhatsApp
-              </Button>
-              <Button
-                variant="primary"
-                size="md"
-                icon={Send}
-                onClick={() => window.open(`mailto:${PERSONAL_INFO.email}`)}
-              >
-                Kirim Email
-              </Button>
-            </div>
-          </div>
-        </GlassCard>
+                <dt className="flex items-center gap-2 text-xs uppercase tracking-widest text-neutral-600">
+                  {label === "GitHub" && <GithubIcon className="w-3.5 h-3.5" />}
+                  {label === "LinkedIn" && <LinkedinIcon className="w-3.5 h-3.5" />}
+                  {label}
+                </dt>
+                <dd className="truncate text-right text-sm text-neutral-300 group-hover:text-white">
+                  {value}
+                </dd>
+              </a>
+            ))}
+          </dl>
+        </div>
       </motion.div>
     </SectionWrapper>
   );
