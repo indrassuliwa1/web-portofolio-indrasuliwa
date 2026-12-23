@@ -7,7 +7,7 @@
 export const PERSONAL_INFO = {
   name: "Indra Suliwa",
   headline: "Indra Suliwa",
-  role: "Creative Developer & Full Stack Software Engineer",
+  role: "Full Stack Developer",
   shortRole: "Full Stack Developer",
   prologueQuote:
     "Setiap baris kode adalah benang halus yang menggerakkan ide menjadi pengalaman nyata yang hidup, hangat, dan bermakna.",
