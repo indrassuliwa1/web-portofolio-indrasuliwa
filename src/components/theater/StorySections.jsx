@@ -270,28 +270,44 @@ export default function StorySections({
               tanaman berbasis Computer Vision hingga analisis dokumen dengan AI.
             </p>
 
-            <div className="mt-6 divide-y divide-[#4A3425]/20 border-y border-[#4A3425]/20">
+            <div className="mt-5 divide-y divide-[#4A3425]/20 border-y border-[#4A3425]/20">
               {PROJECTS_DATA.map((proj) => (
                 <button
                   key={proj.id}
                   onClick={() => onSelectProject(proj.id)}
-                  className="group flex w-full cursor-pointer items-center justify-between gap-4 py-4 text-left transition hover:pl-1.5"
+                  className="group flex w-full cursor-pointer items-center justify-between gap-3.5 py-3.5 text-left transition hover:pl-1.5"
                 >
-                  <div>
-                    <div className="flex items-center gap-2.5">
-                      <span
-                        className="font-mono text-[10px] font-bold uppercase tracking-widest"
-                        style={{ color: proj.color }}
-                      >
-                        {proj.act}
-                      </span>
-                      <span className="text-xs font-semibold text-[#5C4435]">
-                        · {proj.category}
-                      </span>
+                  <div className="flex min-w-0 items-center gap-3.5">
+                    <div className="h-12 w-16 shrink-0 overflow-hidden rounded-lg border border-[#4A3425]/25 bg-[#12141f]">
+                      {proj.image ? (
+                        <img
+                          src={certImageUrl(proj.image)}
+                          alt={proj.title}
+                          loading="lazy"
+                          className="h-full w-full object-cover transition duration-300 group-hover:scale-110"
+                        />
+                      ) : (
+                        <div className="grid h-full w-full place-items-center font-mono text-[10px] font-bold text-amber-300">
+                          LIVE UI
+                        </div>
+                      )}
                     </div>
-                    <h3 className="mt-0.5 font-serif text-2xl font-bold text-[#1A110B] group-hover:text-[#9E4B3B]">
-                      {proj.title}
-                    </h3>
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2">
+                        <span
+                          className="font-mono text-[10px] font-bold uppercase tracking-widest"
+                          style={{ color: proj.color }}
+                        >
+                          {proj.act}
+                        </span>
+                        <span className="truncate text-xs font-semibold text-[#5C4435]">
+                          · {proj.category}
+                        </span>
+                      </div>
+                      <h3 className="mt-0.5 truncate font-serif text-xl font-bold text-[#1A110B] group-hover:text-[#9E4B3B] sm:text-2xl">
+                        {proj.title}
+                      </h3>
+                    </div>
                   </div>
 
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#4A3425]/30 text-[#1A110B] transition group-hover:border-[#1A110B] group-hover:bg-[#1A110B] group-hover:text-[#FAF5EC]">
@@ -300,6 +316,23 @@ export default function StorySections({
                 </button>
               ))}
             </div>
+
+            <button
+              onClick={() => onSelectProject(null)}
+              className="mt-6 flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl border border-red-900/40 bg-[#12131c] px-5 py-3.5 text-left text-[#FAF5EC] shadow-lg transition hover:bg-[#1c1016]"
+            >
+              <div>
+                <span className="block font-mono text-[10px] font-bold uppercase tracking-[0.24em] text-red-400">
+                  Pindah Dimensi · Fullscreen Showcase
+                </span>
+                <span className="mt-0.5 block font-serif text-lg font-bold">
+                  Masuki The Shadow Gallery ({PROJECTS_DATA.length} Proyek)
+                </span>
+              </div>
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-red-400/40 bg-red-950/60 text-red-300">
+                <ArrowUpRight className="h-4 w-4" />
+              </span>
+            </button>
           </div>
         </div>
       </section>

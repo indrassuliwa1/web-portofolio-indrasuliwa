@@ -108,10 +108,17 @@ export const PROJECTS_DATA = [
     category: "Computer Vision & IoT",
     year: "2025",
     color: "#5C7A58",
+    image: "/project/project 1.png",
+    isPortrait: true,
     description:
       "Sistem pemantauan kelembapan dan suhu berbasis IoT dengan visualisasi data real-time serta deteksi penyakit tanaman tomat menggunakan arsitektur Computer Vision MobileNetV3.",
     story:
       "Dirancang untuk menjembatani sensor lapangan dengan diagnosis visual instan pada perangkat mobile agar petani dapat mengambil tindakan lebih cepat.",
+    highlights: [
+      "Klasifikasi penyakit daun tomat real-time via kamera smartphone (MobileNetV3)",
+      "Monitoring kelembapan & suhu berbasis sensor IoT dengan ringkasan kondisi",
+      "Portal distribusi APK web responsif siap unduh di Vercel",
+    ],
     technologies: ["MobileNetV3", "Flutter", "Computer Vision", "IoT"],
     liveUrl: "https://portal-download-apk.vercel.app/",
     githubUrl: "https://github.com/indrassuliwa1",
@@ -123,10 +130,17 @@ export const PROJECTS_DATA = [
     category: "AI Web Application",
     year: "2025",
     color: "#4B6478",
+    image: "/project/project2.png",
+    isPortrait: false,
     description:
       "Platform analisis curriculum vitae berbasis AI untuk membantu penyaringan, ekstraksi kompetensi, dan penilaian kecocokan kandidat secara otomatis.",
     story:
-      "Mempercepat proses peninjauan dokumen rekrutmen dengan antarmuka web yang ringkas dan umpan balik terstruktur.",
+      "Mempercepat proses peninjauan dokumen rekrutmen dengan skor ATS, ringkasan kekuatan kandidat, serta deteksi keyword skill yang belum tercantum.",
+    highlights: [
+      "Skor kecocokan ATS otomatis beserta visualisasi diagnostik",
+      "Identifikasi kekuatan profil CV & missing keywords secara terstruktur",
+      "Antarmuka analisis modern, cepat, dan mudah dipahami rekruter",
+    ],
     technologies: ["ReactJS", "AI Analysis", "Tailwind CSS"],
     liveUrl: "https://cv-analyze-delta.vercel.app/",
     githubUrl: "https://github.com/indrassuliwa1",
@@ -138,10 +152,17 @@ export const PROJECTS_DATA = [
     category: "Community Web Platform",
     year: "2024",
     color: "#9E4B3B",
+    image: "/project/project3.png",
+    isPortrait: false,
     description:
       "Platform digital klub taekwondo untuk pengelolaan anggota, jadwal latihan rutin, dan pusat informasi kejuaraan dalam satu ekosistem terpadu.",
     story:
-      "Menghadirkan identitas digital yang rapi dan mudah diakses bagi pengurus, pelatih, maupun atlet klub.",
+      "Menghadirkan identitas digital yang energik, modern, dan mudah diakses bagi pengurus, pelatih, maupun atlet klub.",
+    highlights: [
+      "Landing page interaktif dengan hierarki visual tegas & elemen 3D",
+      "Struktur program, silabus sabuk, jadwal latihan, dan pendaftaran kelas",
+      "Responsif penuh di layar desktop maupun perangkat mobile",
+    ],
     technologies: ["ReactJS", "Responsive UI", "Web Development"],
     liveUrl: "https://web-taekwondo-sigma.vercel.app/",
     githubUrl: "https://github.com/indrassuliwa1",
@@ -153,10 +174,17 @@ export const PROJECTS_DATA = [
     category: "Productivity Craft",
     year: "2024",
     color: "#B5893E",
+    image: null, // Taruh screenshot di /public/project/project4.png lalu isi "/project/project4.png" di sini
+    isPortrait: false,
     description:
       "Aplikasi manajemen tugas harian dengan transisi mikro yang ekspresif dan persistensi data lokal secara instan di peramban.",
     story:
       "Eksplorasi interaksi antarmuka yang terasa ringan, taktil, dan bebas distraksi untuk mengatur prioritas harian.",
+    highlights: [
+      "CRUD tugas cepat dengan animasi transisi halus menggunakan Framer Motion",
+      "Persistensi data otomatis via Local Storage tanpa butuh login",
+      "Filter status & progres penyelesaian tugas secara real-time",
+    ],
     technologies: ["ReactJS", "Local Storage", "Framer Motion"],
     liveUrl: "https://github.com/indrassuliwa1",
     githubUrl: "https://github.com/indrassuliwa1",

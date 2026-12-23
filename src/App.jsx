@@ -5,12 +5,13 @@ import Lenis from "lenis";
 import LoadingCurtain from "./components/theater/LoadingCurtain";
 import TheaterNavbar from "./components/theater/TheaterNavbar";
 import StorySections from "./components/theater/StorySections";
-import ProjectPlaybillModal from "./components/theater/ProjectPlaybillModal";
 import CertificateModal from "./components/theater/CertificateModal";
+import DimensionRiftOverlay from "./components/theater/DimensionRiftOverlay";
 import WebGLFallbackStage from "./components/theater/WebGLFallbackStage";
-import { CERTIFICATES_DATA, PROJECTS_DATA, SKILL_TOTEMS } from "./utils/sectionData";
+import { CERTIFICATES_DATA, SKILL_TOTEMS, STORY_SCENES } from "./utils/sectionData";
 
 const TheaterCanvas = lazy(() => import("./components/theater/TheaterCanvas"));
+const ProjectsDimension = lazy(() => import("./components/theater/ProjectsDimension"));
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -18,21 +19,98 @@ export default function App() {
   const wrapperRef = useRef(null);
   const sceneFloatRef = useRef(0);
   const lenisRef = useRef(null);
+  const returnSceneIdRef = useRef(null);
+  const transitionTimersRef = useRef([]);
+  const isTransitioningRef = useRef(false);
+  const suppressAutoPortalRef = useRef(false);
 
-  const [stageReady, setStageReady] = useState(false);
+  const [initialLoaded, setInitialLoaded] = useState(false);
+  const [activeView, setActiveView] = useState("theater"); // "theater" | "projects-dimension"
+  const [dimensionProjectId, setDimensionProjectId] = useState(null);
+  const [transitionMode, setTransitionMode] = useState(null); // null | "entering-dark" | "returning-warm"
   const [activeSceneIndex, setActiveSceneIndex] = useState(0);
   const [selectedSkillId, setSelectedSkillId] = useState(SKILL_TOTEMS[0].id);
-  const [activeProjectId, setActiveProjectId] = useState(null);
   const [activeCertId, setActiveCertId] = useState(null);
   const [contactHighlight, setContactHighlight] = useState(false);
 
-  const activeProject =
-    PROJECTS_DATA.find((p) => p.id === activeProjectId) || null;
   const activeCertificate =
     CERTIFICATES_DATA.find((c) => c.id === activeCertId) || null;
 
-  // Initialize Lenis Smooth Scroll + GSAP ScrollTrigger Choreography
+  const clearTransitionTimers = useCallback(() => {
+    transitionTimersRef.current.forEach((id) => clearTimeout(id));
+    transitionTimersRef.current = [];
+  }, []);
+
+  useEffect(() => () => clearTransitionTimers(), [clearTransitionTimers]);
+
+  // Enter the Dark Dimension Projects Page
+  const handleEnterProjectsDimension = useCallback(
+    (projectId = null) => {
+      if (isTransitioningRef.current) return;
+      isTransitioningRef.current = true;
+      clearTransitionTimers();
+      setActiveCertId(null);
+      setTransitionMode("entering-dark");
+
+      if (lenisRef.current) {
+        lenisRef.current.stop();
+      }
+
+      const t1 = setTimeout(() => {
+        setDimensionProjectId(projectId);
+        setActiveView("projects-dimension");
+      }, 340);
+
+      const t2 = setTimeout(() => {
+        setTransitionMode(null);
+        isTransitioningRef.current = false;
+      }, 780);
+
+      transitionTimersRef.current = [t1, t2];
+    },
+    [clearTransitionTimers]
+  );
+
+  // Return from the Dark Dimension back to the Warm Theater World (default: Scene 05 Experience)
+  const handleExitProjectsDimension = useCallback(
+    (targetSceneId = "scene-experience") => {
+      if (isTransitioningRef.current) return;
+      isTransitioningRef.current = true;
+      suppressAutoPortalRef.current = true;
+      clearTransitionTimers();
+
+      const targetIdx = Math.max(
+        0,
+        STORY_SCENES.findIndex((s) => s.id === targetSceneId)
+      );
+      returnSceneIdRef.current = targetSceneId;
+      setTransitionMode("returning-warm");
+
+      const t1 = setTimeout(() => {
+        sceneFloatRef.current = targetIdx;
+        setActiveSceneIndex(targetIdx);
+        setActiveView("theater");
+      }, 340);
+
+      const t2 = setTimeout(() => {
+        setTransitionMode(null);
+        isTransitioningRef.current = false;
+        // Re-enable auto portal after scroll settle finishes
+        const t3 = setTimeout(() => {
+          suppressAutoPortalRef.current = false;
+        }, 450);
+        transitionTimersRef.current.push(t3);
+      }, 820);
+
+      transitionTimersRef.current = [t1, t2];
+    },
+    [clearTransitionTimers]
+  );
+
+  // Initialize Lenis + GSAP ScrollTrigger whenever the main Warm Theater World is active
   useEffect(() => {
+    if (activeView !== "theater") return;
+
     if ("scrollRestoration" in window.history) {
       window.history.scrollRestoration = "manual";
     }
@@ -56,7 +134,6 @@ export default function App() {
       const scenes = gsap.utils.toArray(".story-scene");
       const lastIdx = scenes.length - 1;
 
-      // Map each contiguous section transition to exact sceneFloat (0 -> lastIdx)
       scenes.forEach((sceneEl, index) => {
         ScrollTrigger.create({
           trigger: sceneEl,
@@ -65,6 +142,19 @@ export default function App() {
           onEnter: () => setActiveSceneIndex(index),
           onEnterBack: () => setActiveSceneIndex(index),
         });
+
+        // Automatic Dimensional Rift when scrolling DOWN into Scene 04 (Projects)
+        if (sceneEl.id === "scene-projects") {
+          ScrollTrigger.create({
+            trigger: sceneEl,
+            start: "top 48%",
+            onEnter: () => {
+              if (!suppressAutoPortalRef.current && !isTransitioningRef.current) {
+                handleEnterProjectsDimension(null);
+              }
+            },
+          });
+        }
 
         if (index < lastIdx) {
           const isFirst = index === 0;
@@ -106,7 +196,26 @@ export default function App() {
       });
     }, wrapperRef);
 
-    if (document.fonts?.ready) {
+    // If returning from the Dark Dimension, land directly at the target scene (e.g. Scene 05 Experience)
+    if (returnSceneIdRef.current) {
+      const targetId = returnSceneIdRef.current;
+      returnSceneIdRef.current = null;
+      const targetIdx = Math.max(
+        0,
+        STORY_SCENES.findIndex((s) => s.id === targetId)
+      );
+      sceneFloatRef.current = targetIdx;
+
+      requestAnimationFrame(() => {
+        const el = document.getElementById(targetId);
+        if (el) {
+          const top = el.getBoundingClientRect().top + window.scrollY;
+          window.scrollTo(0, top);
+          lenis.scrollTo(top, { immediate: true });
+        }
+        ScrollTrigger.refresh();
+      });
+    } else if (document.fonts?.ready) {
       document.fonts.ready.then(() => {
         ScrollTrigger.refresh();
       });
@@ -118,31 +227,51 @@ export default function App() {
       lenis.destroy();
       lenisRef.current = null;
     };
-  }, []);
+  }, [activeView, handleEnterProjectsDimension]);
 
-  // Pause smooth scrolling while any modal is open
+  // Pause smooth scrolling while certificate modal is open
   useEffect(() => {
     const lenis = lenisRef.current;
     if (!lenis) return;
-    if (activeProjectId || activeCertId) {
+    if (activeCertId) {
       lenis.stop();
     } else {
       lenis.start();
     }
-  }, [activeProjectId, activeCertId]);
+  }, [activeCertId]);
 
-  const handleNavigateScene = useCallback((sceneId) => {
-    const target = document.getElementById(sceneId);
-    if (!target) return;
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(target, { duration: 1.35 });
-    } else {
-      target.scrollIntoView({ behavior: "smooth" });
-    }
-  }, []);
+  const handleNavigateScene = useCallback(
+    (sceneId) => {
+      // Jumping to Scene 04 directly enters the Dark Dimension Projects Gallery
+      if (sceneId === "scene-projects") {
+        handleEnterProjectsDimension(null);
+        return;
+      }
+
+      const target = document.getElementById(sceneId);
+      if (!target) return;
+
+      // Prevent Scene 04 from hijacking programmatic scroll when jumping to Scene 05/06/07
+      suppressAutoPortalRef.current = true;
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(target, {
+          duration: 1.25,
+          onComplete: () => {
+            suppressAutoPortalRef.current = false;
+          },
+        });
+      } else {
+        target.scrollIntoView({ behavior: "smooth" });
+        setTimeout(() => {
+          suppressAutoPortalRef.current = false;
+        }, 900);
+      }
+    },
+    [handleEnterProjectsDimension]
+  );
 
   const handleStageReady = useCallback(() => {
-    setStageReady(true);
+    setInitialLoaded(true);
   }, []);
 
   const handlePostboxInteract = useCallback(() => {
@@ -157,58 +286,66 @@ export default function App() {
   }, []);
 
   return (
-    <div
-      ref={wrapperRef}
-      className="relative min-h-screen bg-[#EFE7DA] text-[#241912] selection:bg-[#9E4B3B] selection:text-[#F6F0E6]"
-    >
-      {/* Artistic Theatrical Loading Curtain */}
-      <LoadingCurtain stageReady={stageReady} />
+    <>
+      {/* Initial Artistic Theatrical Loading Curtain (first visit only) */}
+      <LoadingCurtain stageReady={initialLoaded} />
 
-      {/* Lazy-Loaded Fixed 3D Wooden Marionette & Miniature Stage World */}
-      <Suspense fallback={<WebGLFallbackStage activeSceneIndex={activeSceneIndex} />}>
-        <TheaterCanvas
-          sceneFloatRef={sceneFloatRef}
-          activeSceneIndex={activeSceneIndex}
-          selectedSkillId={selectedSkillId}
-          onSelectSkill={setSelectedSkillId}
-          onSelectProject={setActiveProjectId}
-          onSelectCertificate={setActiveCertId}
-          onPostboxInteract={handlePostboxInteract}
-          onReady={handleStageReady}
-        />
-      </Suspense>
+      {/* Dimensional Rift Transition Curtain */}
+      <DimensionRiftOverlay transitionMode={transitionMode} />
 
-      {/* Soft Theatrical Vignette Overlay */}
-      <div className="theater-vignette pointer-events-none fixed inset-0 z-[5]" />
+      {activeView === "projects-dimension" ? (
+        <Suspense fallback={<div className="min-h-screen bg-[#06070c]" />}>
+          <ProjectsDimension
+            initialProjectId={dimensionProjectId}
+            onExitDimension={handleExitProjectsDimension}
+          />
+        </Suspense>
+      ) : (
+        <div
+          ref={wrapperRef}
+          className="relative min-h-screen bg-[#EFE7DA] text-[#241912] selection:bg-[#9E4B3B] selection:text-[#F6F0E6]"
+        >
+          {/* Lazy-Loaded Fixed 3D Wooden Marionette & Miniature Stage World */}
+          <Suspense fallback={<WebGLFallbackStage activeSceneIndex={activeSceneIndex} />}>
+            <TheaterCanvas
+              sceneFloatRef={sceneFloatRef}
+              activeSceneIndex={activeSceneIndex}
+              selectedSkillId={selectedSkillId}
+              onSelectSkill={setSelectedSkillId}
+              onSelectProject={handleEnterProjectsDimension}
+              onSelectCertificate={setActiveCertId}
+              onPostboxInteract={handlePostboxInteract}
+              onReady={handleStageReady}
+            />
+          </Suspense>
 
-      {/* Minimalist Playbill Header & Vertical Chapter Rail */}
-      <TheaterNavbar
-        activeSceneIndex={activeSceneIndex}
-        onNavigateScene={handleNavigateScene}
-      />
+          {/* Soft Theatrical Vignette Overlay */}
+          <div className="theater-vignette pointer-events-none fixed inset-0 z-[5]" />
 
-      {/* 7 Scroll-Driven Storytelling Scenes (Morning -> Afternoon -> Dusk -> Night) */}
-      <StorySections
-        selectedSkillId={selectedSkillId}
-        onSelectSkill={setSelectedSkillId}
-        onSelectProject={setActiveProjectId}
-        onSelectCertificate={setActiveCertId}
-        onLayoutChange={handleLayoutChange}
-        contactHighlight={contactHighlight}
-      />
+          {/* Minimalist Playbill Header & Vertical Chapter Rail */}
+          <TheaterNavbar
+            activeSceneIndex={activeSceneIndex}
+            onNavigateScene={handleNavigateScene}
+          />
 
-      {/* Interactive 3D Project Detail Playbill Modal */}
-      <ProjectPlaybillModal
-        project={activeProject}
-        onClose={() => setActiveProjectId(null)}
-      />
+          {/* 7 Scroll-Driven Storytelling Scenes (Morning -> Afternoon -> Dusk -> Night) */}
+          <StorySections
+            selectedSkillId={selectedSkillId}
+            onSelectSkill={setSelectedSkillId}
+            onSelectProject={handleEnterProjectsDimension}
+            onSelectCertificate={setActiveCertId}
+            onLayoutChange={handleLayoutChange}
+            contactHighlight={contactHighlight}
+          />
 
-      {/* Interactive Certificate Gallery Lightbox Modal */}
-      <CertificateModal
-        certificate={activeCertificate}
-        onClose={() => setActiveCertId(null)}
-        onSelectCertificate={setActiveCertId}
-      />
-    </div>
+          {/* Interactive Certificate Gallery Lightbox Modal */}
+          <CertificateModal
+            certificate={activeCertificate}
+            onClose={() => setActiveCertId(null)}
+            onSelectCertificate={setActiveCertId}
+          />
+        </div>
+      )}
+    </>
   );
 }
