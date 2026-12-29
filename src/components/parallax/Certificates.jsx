@@ -17,7 +17,7 @@ export default function Certificates({ onSelectCertificate, onOpenGallery }) {
     <section
       id="sertifikasi"
       aria-labelledby="sertifikasi-title"
-      className="relative overflow-hidden bg-[#2A1A27] py-24 text-[#F7F1E7] sm:py-32 lg:py-36"
+      className="relative overflow-hidden bg-[#2A1A27] py-20 text-[#F7F1E7] sm:py-32 lg:py-36"
     >
       {/* Latar senja: gradien, bintang, dan cincin dekoratif */}
       <div
@@ -55,33 +55,33 @@ export default function Certificates({ onSelectCertificate, onOpenGallery }) {
             <span className="h-px w-8 bg-[#E8B45A]/60" />
             05 — Sertifikasi &amp; Pencapaian
           </p>
-          <div className="mt-5 flex flex-wrap items-end justify-between gap-5">
+          <div className="mt-4 flex flex-wrap items-end justify-between gap-4 sm:mt-5 sm:gap-5">
             <h2
               id="sertifikasi-title"
-              className="font-display text-[clamp(2.8rem,5.8vw,5.2rem)] leading-[0.95] tracking-[-0.025em]"
+              className="font-display text-[clamp(2.55rem,5.8vw,5.2rem)] leading-[0.95] tracking-[-0.025em]"
             >
               Bukti dari setiap{" "}
               <span className="italic text-[#E8B45A]">proses belajar.</span>
             </h2>
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#E8B45A]/30 bg-[#E8B45A]/10 px-4 py-2 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-[#F0D194]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#E8B45A]/30 bg-[#E8B45A]/10 px-3.5 py-1.5 font-mono text-[9.5px] font-medium uppercase tracking-[0.14em] text-[#F0D194] sm:px-4 sm:py-2 sm:text-[10px] sm:tracking-[0.16em]">
               <Award className="h-3.5 w-3.5" />
               {String(total).padStart(2, "0")} Sertifikat
             </span>
           </div>
-          <p className="mt-5 max-w-xl text-sm leading-7 text-[#E4D6DD]/70">
+          <p className="mt-4 max-w-xl text-[13.5px] leading-6 text-[#E4D6DD]/70 sm:mt-5 sm:text-sm sm:leading-7">
             Beberapa sertifikat pilihan dari pelatihan profesional, keamanan siber, AI, hingga
             desain produk. Klik kartu untuk membacanya lebih dekat.
           </p>
         </div>
 
         {/* Sertifikat pilihan */}
-        <div className="mt-10 grid grid-cols-1 gap-4 sm:mt-12 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-4 sm:mt-12 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
           {featured.map((cert, index) => (
             <div
               key={cert.id}
               data-reveal
               data-reveal-delay={String((index % 3) * 0.07)}
-              className="h-full"
+              className={`h-full ${index >= 4 ? "hidden sm:block" : ""}`}
             >
               <CertificateCard cert={cert} onSelect={onSelectCertificate} />
             </div>
@@ -91,15 +91,20 @@ export default function Certificates({ onSelectCertificate, onOpenGallery }) {
         {/* Ajakan membuka koleksi lengkap */}
         <div
           data-reveal
-          className="mt-8 flex flex-col items-stretch justify-between gap-5 rounded-[1.6rem] border border-white/10 bg-white/[0.045] p-5 backdrop-blur-sm sm:flex-row sm:items-center sm:p-6"
+          className="mt-7 flex flex-col items-stretch justify-between gap-4 rounded-[1.6rem] border border-white/10 bg-white/[0.045] p-5 backdrop-blur-sm sm:mt-8 sm:flex-row sm:items-center sm:gap-5 sm:p-6"
         >
           <div>
             <p className="inline-flex items-center gap-2 font-mono text-[9.5px] font-medium uppercase tracking-[0.2em] text-[#E8B45A]">
               <MousePointerClick className="h-3.5 w-3.5" />
               Koleksi terkurasi
             </p>
-            <p className="mt-2 text-sm leading-6 text-[#E4D6DD]/75">
-              Menampilkan {featured.length} sertifikat pilihan dari total {total} sertifikat.
+            <p className="mt-2 text-[13px] leading-6 text-[#E4D6DD]/75 sm:text-sm">
+              <span className="sm:hidden">
+                Menampilkan 4 sertifikat pilihan dari total {total} sertifikat.
+              </span>
+              <span className="hidden sm:inline">
+                Menampilkan {featured.length} sertifikat pilihan dari total {total} sertifikat.
+              </span>
               <span className="hidden sm:inline"> Klik kartu untuk memperbesar.</span>
             </p>
           </div>

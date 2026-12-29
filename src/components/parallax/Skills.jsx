@@ -14,7 +14,7 @@ export default function Skills() {
     <section
       id="keahlian"
       aria-labelledby="keahlian-title"
-      className="relative overflow-hidden bg-[#132C45] py-24 text-[#F5EDE2] sm:py-32 lg:py-36"
+      className="relative overflow-hidden bg-[#132C45] py-20 text-[#F5EDE2] sm:py-32 lg:py-36"
     >
       {/* Latar: glow, grid, dan teks raksasa */}
       <div
@@ -29,7 +29,7 @@ export default function Skills() {
 
       <div
         data-parallax="0.22"
-        className="pointer-events-none absolute -right-36 top-20 h-[24rem] w-[24rem] sm:h-[32rem] sm:w-[32rem]"
+        className="pointer-events-none absolute -right-36 top-20 h-[24rem] w-[24rem] opacity-50 sm:h-[32rem] sm:w-[32rem] sm:opacity-100"
         aria-hidden="true"
       >
         <div className="animate-spin-slower absolute inset-0 rounded-full border border-dashed border-[#F5EDE2]/12" />
@@ -54,20 +54,21 @@ export default function Skills() {
           <div className="mt-5 grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-12">
             <h2
               id="keahlian-title"
-              className="font-display text-[clamp(2.8rem,5.8vw,5.2rem)] leading-[0.95] tracking-[-0.025em] lg:col-span-8"
+              className="font-display text-[clamp(2.55rem,5.8vw,5.2rem)] leading-[0.95] tracking-[-0.025em] lg:col-span-8"
             >
-              Perangkat yang saya pakai
-              <br />
-              <span className="italic text-[#E8B45A]">setiap hari.</span>
+              <span className="block sm:inline">Perangkat yang</span>{" "}
+              <span className="block sm:inline">saya pakai</span>
+              <br className="hidden sm:inline" />
+              <span className="block italic text-[#E8B45A] sm:inline">setiap hari.</span>
             </h2>
-            <p className="max-w-md text-sm leading-7 text-[#D6E0EA]/75 lg:col-span-4 lg:pb-1">
+            <p className="max-w-md text-[13.5px] leading-6 text-[#D6E0EA]/75 sm:text-sm sm:leading-7 lg:col-span-4 lg:pb-1">
               Lima lapisan kemampuan yang saling melengkapi—dari logika dasar hingga sistem
               yang aman. Pilih salah satu untuk melihat isinya.
             </p>
           </div>
         </div>
 
-        <div className="mt-12 grid grid-cols-12 gap-y-10 sm:mt-16 lg:gap-x-14">
+        <div className="mt-10 grid grid-cols-12 gap-y-10 sm:mt-16 lg:gap-x-14">
           {/* Daftar kemampuan (accordion) */}
           <div className="col-span-12 lg:col-span-7" data-reveal data-reveal-delay="0.06">
             <div className="border-t border-[#F5EDE2]/15">
@@ -80,7 +81,7 @@ export default function Skills() {
                       onClick={() => setActiveId(skill.id)}
                       aria-expanded={isActive}
                       aria-controls={`skill-detail-${skill.id}`}
-                      className="group flex w-full items-center gap-4 py-5 text-left sm:gap-7 sm:py-6"
+                      className="group flex w-full items-center gap-3 py-4 text-left sm:gap-7 sm:py-6"
                     >
                       <span
                         className={`w-5 shrink-0 font-mono text-[10px] font-medium transition-colors duration-300 ${
@@ -90,7 +91,7 @@ export default function Skills() {
                         {skill.actNumber}
                       </span>
                       <span
-                        className={`flex-1 font-display text-[clamp(1.75rem,3.6vw,3rem)] leading-[0.95] tracking-[-0.015em] transition-all duration-300 ${
+                        className={`flex-1 font-display text-[clamp(1.55rem,3.6vw,3rem)] leading-[0.98] tracking-[-0.015em] transition-all duration-300 ${
                           isActive
                             ? "translate-x-1 text-[#F5EDE2]"
                             : "text-[#F5EDE2]/40 group-hover:translate-x-1 group-hover:text-[#F5EDE2]/80"
@@ -99,7 +100,7 @@ export default function Skills() {
                         {skill.title}
                       </span>
                       <span
-                        className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border transition duration-300 ${
+                        className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border transition duration-300 sm:h-9 sm:w-9 ${
                           isActive
                             ? "rotate-45 border-[#E8B45A] bg-[#E8B45A] text-[#132C45]"
                             : "border-[#F5EDE2]/20 text-[#F5EDE2]/50 group-hover:border-[#F5EDE2]/60 group-hover:text-[#F5EDE2]"
@@ -117,15 +118,15 @@ export default function Skills() {
                       }`}
                     >
                       <div className="overflow-hidden">
-                        <div className="pb-5 pl-8 pr-2 sm:pb-6 sm:pl-[3.4rem] sm:pr-6">
-                          <p className="max-w-xl text-sm leading-7 text-[#D6E0EA]/75">
+                        <div className="pb-4 pl-8 pr-2 sm:pb-6 sm:pl-[3.4rem] sm:pr-6">
+                          <p className="max-w-xl text-[13px] leading-6 text-[#D6E0EA]/75 sm:text-sm sm:leading-7">
                             {skill.summary}
                           </p>
-                          <div className="mt-4 flex flex-wrap gap-2 lg:hidden">
+                          <div className="mt-3.5 flex flex-wrap gap-2 lg:hidden">
                             {skill.items.map((item) => (
                               <span
                                 key={item}
-                                className="rounded-full border border-[#F5EDE2]/15 bg-[#F5EDE2]/5 px-3 py-1 font-mono text-[10px] text-[#E9F0F5]/85"
+                                className="rounded-full border border-[#F5EDE2]/15 bg-[#F5EDE2]/5 px-3 py-1 font-mono text-[9.5px] text-[#E9F0F5]/85 sm:text-[10px]"
                               >
                                 {item}
                               </span>
@@ -138,8 +139,9 @@ export default function Skills() {
                 );
               })}
             </div>
-            <p className="mt-5 font-mono text-[9.5px] uppercase tracking-[0.2em] text-[#D6E0EA]/45">
-              Pilih kategori untuk mengganti panel
+            <p className="mt-5 font-mono text-[9px] uppercase tracking-[0.18em] text-[#D6E0EA]/45 sm:text-[9.5px] sm:tracking-[0.2em]">
+              <span className="sm:hidden">Ketuk kategori untuk melihat detail keahlian</span>
+              <span className="hidden sm:inline">Pilih kategori untuk mengganti panel</span>
             </p>
           </div>
 

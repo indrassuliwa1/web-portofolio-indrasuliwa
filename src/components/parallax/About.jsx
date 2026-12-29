@@ -14,7 +14,7 @@ export default function About() {
     <section
       id="tentang"
       aria-labelledby="tentang-title"
-      className="relative overflow-hidden bg-[#F3EDE2] py-24 text-[#17130F] sm:py-32 lg:py-36"
+      className="relative overflow-hidden bg-[#F3EDE2] py-20 text-[#17130F] sm:py-32 lg:py-36"
     >
       {/* Dekorasi latar */}
       <div
@@ -51,7 +51,7 @@ export default function About() {
             <div
               data-reveal
               data-reveal-delay="0.08"
-              className="mt-8 space-y-4 text-[14.5px] leading-8 text-[#4D4238] sm:space-y-5 sm:text-[15.5px]"
+              className="mt-6 space-y-4 text-[14px] leading-7 text-[#4D4238] sm:mt-8 sm:space-y-5 sm:text-[15.5px] sm:leading-8"
             >
               {ABOUT_DATA.bio.map((paragraph) => (
                 <p key={paragraph} className="max-w-[38rem]">
@@ -61,7 +61,7 @@ export default function About() {
             </div>
 
             {/* Fokus keahlian */}
-            <div className="mt-10 border-t border-[#17130F]/12">
+            <div className="mt-8 border-t border-[#17130F]/12 sm:mt-10">
               {ABOUT_DATA.focus.map((item, index) => {
                 const [title, detail] = item.split(" — ");
                 return (
@@ -138,15 +138,13 @@ export default function About() {
                     </svg>
 
                     {/* Monogram & caption */}
-                    <div className="absolute inset-x-0 bottom-5 z-10 flex items-end justify-between gap-3 px-6 text-[#FBF7EF] sm:px-7">
-                      <div>
-                        <span className="block font-display text-[3.6rem] italic leading-[0.78] sm:text-[4rem]">
-                          IS
-                        </span>
-                        <p className="mt-2 font-mono text-[8.5px] uppercase tracking-[0.22em] text-[#FBF7EF]/70">
-                          {PERSONAL_INFO.shortRole} · Bandung, ID
-                        </p>
-                      </div>
+                    <div className="absolute inset-x-0 bottom-12 z-10 px-6 text-[#FBF7EF] sm:bottom-14 sm:px-7">
+                      <span className="block font-display text-[3.2rem] italic leading-[0.78] sm:text-[4rem]">
+                        IS
+                      </span>
+                      <p className="mt-2 font-mono text-[8.5px] uppercase tracking-[0.2em] text-[#FBF7EF]/70 sm:tracking-[0.22em]">
+                        {PERSONAL_INFO.shortRole} · Bandung, ID
+                      </p>
                     </div>
                   </div>
                 </div>
@@ -155,7 +153,7 @@ export default function About() {
               {/* Chip skill mengambang */}
               <div
                 data-parallax="0.16"
-                className="pointer-events-none absolute -left-2 top-[23%] z-20 sm:-left-7"
+                className="pointer-events-none absolute left-2 top-[23%] z-20 sm:-left-7"
               >
                 <div
                   className="animate-float rounded-full border border-[#17130F]/10 bg-[#FBF7EF] px-3.5 py-2 font-mono text-[10px] font-semibold text-[#17130F] shadow-[0_16px_30px_-14px_rgba(50,25,10,0.45)]"
@@ -166,7 +164,7 @@ export default function About() {
               </div>
               <div
                 data-parallax="0.22"
-                className="pointer-events-none absolute -right-1 top-[46%] z-20 sm:-right-4"
+                className="pointer-events-none absolute right-2 top-[46%] z-20 sm:-right-4"
               >
                 <div
                   className="animate-float rounded-full border border-[#17130F]/10 bg-[#17130F] px-3.5 py-2 font-mono text-[10px] font-semibold text-[#FBF7EF] shadow-[0_16px_30px_-14px_rgba(50,25,10,0.5)]"
@@ -214,18 +212,18 @@ export default function About() {
         </div>
 
         {/* Statistik ringkas */}
-        <div className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-[1.75rem] border border-[#17130F]/12 bg-[#17130F]/10 sm:mt-20 lg:grid-cols-4">
+        <div className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-[1.5rem] border border-[#17130F]/12 bg-[#17130F]/10 sm:mt-20 sm:rounded-[1.75rem] lg:grid-cols-4">
           {STATS.map((stat, index) => (
             <div
               key={stat.label}
               data-reveal
               data-reveal-delay={String(index * 0.06)}
-              className="bg-[#F8F3EA] px-5 py-7 sm:px-8 sm:py-9"
+              className="bg-[#F8F3EA] px-4 py-5 sm:px-8 sm:py-9"
             >
-              <div className="font-display text-[3.2rem] leading-none tracking-tight text-[#17130F] sm:text-[3.8rem]">
+              <div className="font-display text-[2.6rem] leading-none tracking-tight text-[#17130F] sm:text-[3.8rem]">
                 {stat.value}
               </div>
-              <p className="mt-2.5 font-mono text-[9.5px] font-medium uppercase tracking-[0.2em] text-[#6B5D4E] sm:text-[10px]">
+              <p className="mt-2 font-mono text-[9px] font-medium uppercase tracking-[0.16em] text-[#6B5D4E] sm:mt-2.5 sm:text-[10px] sm:tracking-[0.2em]">
                 {stat.label}
               </p>
             </div>

@@ -122,7 +122,7 @@ export default function Projects({ onOpenProject, onNavigate }) {
     <section
       id="karya"
       aria-labelledby="karya-title"
-      className="relative overflow-hidden bg-[#EFE5D5] py-24 text-[#17130F] sm:py-32 lg:py-36"
+      className="relative overflow-hidden bg-[#EFE5D5] py-20 text-[#17130F] sm:py-32 lg:py-36"
     >
       {/* Dekorasi latar */}
       <div
@@ -147,11 +147,11 @@ export default function Projects({ onOpenProject, onNavigate }) {
           <div className="mt-5 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
             <h2
               id="karya-title"
-              className="font-display text-[clamp(2.9rem,6.4vw,5.9rem)] leading-[0.94] tracking-[-0.025em]"
+              className="font-display text-[clamp(2.55rem,6.4vw,5.9rem)] leading-[0.94] tracking-[-0.025em]"
             >
               Karya yang <span className="italic text-[#C9502F]">berbicara.</span>
             </h2>
-            <p className="max-w-sm text-sm leading-7 text-[#5B4E43] lg:pb-2">
+            <p className="max-w-sm text-[13.5px] leading-6 text-[#5B4E43] sm:text-sm sm:leading-7 lg:pb-2">
               Dari computer vision hingga platform komunitas—setiap proyek adalah lapisan
               yang menyelesaikan masalah nyata.
             </p>
@@ -159,7 +159,7 @@ export default function Projects({ onOpenProject, onNavigate }) {
         </div>
 
         {/* Bento proyek */}
-        <div className="mt-12 grid grid-cols-1 gap-6 sm:mt-16 lg:grid-cols-12 lg:gap-x-7 lg:gap-y-7">
+        <div className="mt-9 grid grid-cols-1 gap-5 sm:mt-16 sm:gap-6 lg:grid-cols-12 lg:gap-x-7 lg:gap-y-7">
           {/* ---------------- PROYEK UNGGULAN: TOMATOCARE AI ---------------- */}
           <article
             data-reveal
@@ -176,7 +176,7 @@ export default function Projects({ onOpenProject, onNavigate }) {
             />
             <div className="relative grid gap-0 lg:grid-cols-12">
               {/* Visual ponsel */}
-              <div className="relative flex items-center justify-center overflow-hidden px-6 pb-2 pt-9 sm:px-10 sm:pt-12 lg:col-span-5 lg:min-h-[680px] lg:px-8 lg:py-14">
+              <div className="relative flex items-center justify-center overflow-hidden px-5 pb-2 pt-7 sm:px-10 sm:pt-12 lg:col-span-5 lg:min-h-[680px] lg:px-8 lg:py-14">
                 <div
                   data-parallax="0.12"
                   className="pointer-events-none absolute -left-10 top-16 h-52 w-52 rounded-full border border-[#A7D46F]/15"
@@ -192,7 +192,7 @@ export default function Projects({ onOpenProject, onNavigate }) {
                   type="button"
                   onClick={() => onOpenProject(featured.id)}
                   aria-label={`Lihat studi kasus ${featured.title}`}
-                  className="group/img relative block w-[250px] cursor-zoom-in sm:w-full sm:max-w-[300px]"
+                  className="group/img relative block w-[225px] cursor-zoom-in sm:w-full sm:max-w-[300px]"
                 >
                   <div className="relative aspect-[439/830] overflow-hidden rounded-[1.9rem] border border-white/10 bg-[#0C100E] shadow-[0_35px_70px_-22px_rgba(0,0,0,0.8)]">
                     <div
@@ -240,7 +240,7 @@ export default function Projects({ onOpenProject, onNavigate }) {
               </div>
 
               {/* Detail proyek unggulan */}
-              <div className="flex flex-col justify-center p-7 sm:p-10 lg:col-span-7 lg:py-14 lg:pl-8 lg:pr-14">
+              <div className="flex flex-col justify-center p-6 sm:p-10 lg:col-span-7 lg:py-14 lg:pl-8 lg:pr-14">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <span className="inline-flex items-center gap-2 rounded-full border border-[#A7D46F]/30 bg-[#A7D46F]/10 px-3.5 py-1.5 font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#C7E69A]">
                     <Sparkles className="h-3 w-3" />
@@ -254,23 +254,23 @@ export default function Projects({ onOpenProject, onNavigate }) {
                 <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.22em] text-[#A7D46F]">
                   {featured.category}
                 </p>
-                <h3 className="mt-2.5 font-display text-[clamp(3rem,5.4vw,5rem)] leading-[0.92] tracking-[-0.03em]">
+                <h3 className="mt-2.5 font-display text-[clamp(2.65rem,5.4vw,5rem)] leading-[0.92] tracking-[-0.03em]">
                   Tomatocare <span className="italic text-[#A7D46F]">AI</span>
                 </h3>
 
-                <p className="mt-5 max-w-xl text-sm leading-7 text-[#D7E4D6] sm:text-[15px]">
+                <p className="mt-4 text-[13.5px] leading-6 text-[#D7E4D6] sm:mt-5 sm:text-[15px] sm:leading-7">
                   {featured.description}
                 </p>
 
-                <blockquote className="mt-5 max-w-xl border-l-2 border-[#A7D46F]/60 pl-4 font-display text-[1.28rem] italic leading-snug text-[#EAF2E4]/85">
+                <blockquote className="mt-4 max-w-xl border-l-2 border-[#A7D46F]/60 pl-4 font-display text-[1.15rem] italic leading-snug text-[#EAF2E4]/85 sm:mt-5 sm:text-[1.28rem]">
                   “{featured.story}”
                 </blockquote>
 
-                <ul className="mt-6 space-y-2.5">
+                <ul className="mt-5 space-y-2.5 sm:mt-6">
                   {featured.highlights.map((highlight) => (
                     <li
                       key={highlight}
-                      className="flex items-start gap-2.5 text-[13px] leading-6 text-[#DCE8DA] sm:text-[13.5px]"
+                      className="flex items-start gap-2.5 text-[12.5px] leading-5 text-[#DCE8DA] sm:text-[13.5px] sm:leading-6"
                     >
                       <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#A7D46F]" />
                       <span>{highlight}</span>
@@ -278,14 +278,14 @@ export default function Projects({ onOpenProject, onNavigate }) {
                   ))}
                 </ul>
 
-                <div className="mt-6">
+                <div className="mt-5 sm:mt-6">
                   <TechChips items={featured.technologies} dark />
                 </div>
 
-                <div className="mt-8 flex flex-wrap items-center gap-3">
+                <div className="mt-6 flex flex-wrap items-center gap-2.5 sm:mt-8 sm:gap-3">
                   <ExternalLink
                     href={featured.liveUrl}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#F7F1E7] px-5 py-3 text-xs font-semibold text-[#12251C] transition duration-300 hover:bg-white"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#F7F1E7] px-5 py-3 text-xs font-semibold text-[#12251C] transition duration-300 hover:bg-white sm:w-auto"
                   >
                     Buka Live Demo
                     <ArrowUpRight className="h-3.5 w-3.5" />
@@ -293,14 +293,14 @@ export default function Projects({ onOpenProject, onNavigate }) {
                   <button
                     type="button"
                     onClick={() => onOpenProject(featured.id)}
-                    className="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-3 text-xs font-semibold text-[#F7F1E7] transition duration-300 hover:border-[#A7D46F] hover:text-[#C7E69A]"
+                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-white/20 px-5 py-3 text-xs font-semibold text-[#F7F1E7] transition duration-300 hover:border-[#A7D46F] hover:text-[#C7E69A] sm:flex-none"
                   >
                     <Expand className="h-3 w-3" />
                     Studi Kasus
                   </button>
                   <ExternalLink
                     href={featured.githubUrl}
-                    className="grid h-10 w-10 place-items-center rounded-full border border-white/20 text-[#F7F1E7] transition duration-300 hover:border-[#A7D46F] hover:text-[#C7E69A]"
+                    className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/20 text-[#F7F1E7] transition duration-300 hover:border-[#A7D46F] hover:text-[#C7E69A]"
                   >
                     <span className="sr-only">GitHub {featured.title}</span>
                     <GithubIcon className="h-4 w-4" />
@@ -351,10 +351,10 @@ export default function Projects({ onOpenProject, onNavigate }) {
                   {cvProject.act}
                 </span>
               </div>
-              <h3 className="mt-2 font-display text-[clamp(2.2rem,3.4vw,3rem)] leading-[0.98] tracking-[-0.02em]">
+              <h3 className="mt-2 font-display text-[clamp(1.95rem,3.4vw,3rem)] leading-[0.98] tracking-[-0.02em]">
                 {cvProject.title}
               </h3>
-              <p className="mt-3 max-w-xl text-sm leading-7 text-[#5B4E43]">
+              <p className="mt-3 max-w-xl text-[13.5px] leading-6 text-[#5B4E43] sm:text-sm sm:leading-7">
                 {cvProject.description}
               </p>
               <div className="mt-5">
@@ -429,10 +429,10 @@ export default function Projects({ onOpenProject, onNavigate }) {
                   {taekwondoProject.act}
                 </span>
               </div>
-              <h3 className="mt-2 font-display text-[clamp(2.2rem,3.4vw,3rem)] leading-[0.98] tracking-[-0.02em]">
+              <h3 className="mt-2 font-display text-[clamp(1.95rem,3.4vw,3rem)] leading-[0.98] tracking-[-0.02em]">
                 {taekwondoProject.title}
               </h3>
-              <p className="mt-3 text-sm leading-7 text-white/65">
+              <p className="mt-3 text-[13.5px] leading-6 text-white/65 sm:text-sm sm:leading-7">
                 {taekwondoProject.description}
               </p>
               <div className="mt-5">
@@ -483,10 +483,10 @@ export default function Projects({ onOpenProject, onNavigate }) {
                   {todoProject.act} · {todoProject.year}
                 </span>
               </div>
-              <h3 className="mt-2 font-display text-[clamp(2.2rem,3.4vw,3rem)] leading-[0.98] tracking-[-0.02em]">
+              <h3 className="mt-2 font-display text-[clamp(1.95rem,3.4vw,3rem)] leading-[0.98] tracking-[-0.02em]">
                 {todoProject.title}
               </h3>
-              <p className="mt-3 text-sm leading-7 text-[#5B4E43]">{todoProject.description}</p>
+              <p className="mt-3 text-[13.5px] leading-6 text-[#5B4E43] sm:text-sm sm:leading-7">{todoProject.description}</p>
               <div className="mt-5">
                 <TechChips items={todoProject.technologies} />
               </div>
@@ -515,7 +515,7 @@ export default function Projects({ onOpenProject, onNavigate }) {
           <div
             data-reveal
             data-reveal-delay="0.1"
-            className="relative flex min-h-[430px] flex-col justify-between overflow-hidden rounded-[2rem] bg-[#D65A3A] p-7 text-[#FBF7EF] shadow-[0_40px_80px_-45px_rgba(160,62,34,0.75)] sm:p-10 lg:col-span-7 lg:col-start-6 lg:row-start-3"
+            className="relative flex min-h-[380px] flex-col justify-between overflow-hidden rounded-[2rem] bg-[#D65A3A] p-6 text-[#FBF7EF] shadow-[0_40px_80px_-45px_rgba(160,62,34,0.75)] sm:min-h-[430px] sm:p-10 lg:col-span-7 lg:col-start-6 lg:row-start-3"
           >
             <div
               data-parallax="0.12"
@@ -540,22 +540,22 @@ export default function Projects({ onOpenProject, onNavigate }) {
               <Sparkles className="h-5 w-5 text-[#F8D99B]" />
             </div>
 
-            <div className="relative mt-8">
-              <h3 className="max-w-[34rem] font-display text-[clamp(2.5rem,4.8vw,4.3rem)] leading-[0.95] tracking-[-0.025em]">
+            <div className="relative mt-6 sm:mt-8">
+              <h3 className="max-w-[34rem] font-display text-[clamp(2.25rem,4.8vw,4.3rem)] leading-[0.95] tracking-[-0.025em]">
                 Punya ide atau peluang?{" "}
                 <span className="italic text-[#F8D99B]">Mari wujudkan bersama.</span>
               </h3>
-              <p className="mt-5 max-w-md text-sm leading-7 text-white/80">
+              <p className="mt-4 max-w-md text-[13.5px] leading-6 text-white/80 sm:mt-5 sm:text-sm sm:leading-7">
                 Terbuka untuk peran Full Stack / Software Engineer, proyek freelance, maupun
                 kolaborasi kreatif yang berdampak.
               </p>
             </div>
 
-            <div className="relative mt-8 flex flex-wrap items-center gap-x-5 gap-y-4">
+            <div className="relative mt-6 flex flex-wrap items-center gap-x-5 gap-y-4 sm:mt-8">
               <button
                 type="button"
                 onClick={() => onNavigate("kontak")}
-                className="group inline-flex items-center gap-2.5 rounded-full bg-[#FBF7EF] px-6 py-3.5 text-xs font-semibold text-[#17130F] shadow-[0_18px_35px_-18px_rgba(70,20,10,0.6)] transition duration-300 hover:bg-white"
+                className="group inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#FBF7EF] px-6 py-3.5 text-xs font-semibold text-[#17130F] shadow-[0_18px_35px_-18px_rgba(70,20,10,0.6)] transition duration-300 hover:bg-white sm:w-auto"
               >
                 Mulai Diskusi
                 <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

@@ -37,7 +37,7 @@ export default function Hero({ onNavigate }) {
       {/* Matahari + cincin orbit (lapisan parallax paling belakang) */}
       <div
         data-parallax="0.26"
-        className="pointer-events-none absolute right-[-28%] top-[5%] z-0 w-[94vw] max-w-[680px] sm:right-[-8%] sm:top-[3%] sm:w-[60vw] lg:right-[2%] lg:top-[4%] lg:w-[47vw]"
+        className="pointer-events-none absolute right-[-22%] top-[11%] z-0 w-[68vw] max-w-[300px] opacity-90 sm:right-[-8%] sm:top-[3%] sm:w-[60vw] sm:max-w-[680px] sm:opacity-100 lg:right-[2%] lg:top-[4%] lg:w-[47vw]"
       >
         <OrbitDisc tone="sun" className="w-full" />
       </div>
@@ -125,7 +125,7 @@ export default function Hero({ onNavigate }) {
       </div>
 
       {/* Konten utama */}
-      <div className="section-pad relative z-10 mx-auto flex w-full max-w-[1320px] flex-1 flex-col pb-28 pt-24 sm:pb-32 sm:pt-28 lg:pb-28 lg:pt-28">
+      <div className="section-pad relative z-10 mx-auto flex w-full max-w-[1320px] flex-1 flex-col pb-24 pt-24 sm:pb-32 sm:pt-28 lg:pb-28 lg:pt-28">
         <div
           data-hero-fade
           className="flex items-center justify-between gap-4 font-mono text-[9.5px] uppercase tracking-[0.22em] text-[#4A3D32]/80 sm:text-[10px]"
@@ -135,7 +135,7 @@ export default function Hero({ onNavigate }) {
           <span className="sm:hidden">Bandung, ID</span>
         </div>
 
-        <div className="grid flex-1 grid-cols-12 items-center gap-x-6 gap-y-10 pt-8 sm:pt-10 lg:pt-4">
+        <div className="grid flex-1 grid-cols-12 items-center gap-x-6 gap-y-10 pt-6 sm:pt-10 lg:pt-4">
           {/* Kolom kiri: judul raksasa */}
           <div className="col-span-12 lg:col-span-8">
             <div
@@ -178,24 +178,24 @@ export default function Hero({ onNavigate }) {
               </h1>
             </div>
 
-            <div data-hero-fade className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 sm:mt-8">
+            <div data-hero-fade className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 sm:mt-8">
               <span className="inline-flex items-center gap-2 rounded-full bg-[#17130F] px-4 py-2 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#FBF7EF]">
                 {PERSONAL_INFO.role}
               </span>
-              <span className="font-display text-2xl italic tracking-tight text-[#46382D] sm:text-[1.75rem]">
+              <span className="font-display text-[1.35rem] italic tracking-tight text-[#46382D] sm:text-[1.75rem]">
                 membangun web, lapisan demi lapisan.
               </span>
             </div>
 
             <p
               data-hero-fade
-              className="mt-5 max-w-[34rem] text-[14px] leading-7 text-[#463A31] sm:text-[15px]"
+              className="mt-4 max-w-[34rem] text-[13.5px] leading-6 text-[#463A31] sm:mt-5 sm:text-[15px] sm:leading-7"
             >
               Saya merancang dan membangun aplikasi web yang andal, mudah dipelihara, dan
               berorientasi pada manusia—memadukan ketelitian rekayasa dengan rasa artistik.
             </p>
 
-            <div data-hero-fade className="mt-7 flex flex-wrap items-center gap-3 sm:mt-8">
+            <div data-hero-fade className="mt-6 flex flex-wrap items-center gap-3 sm:mt-8">
               <button
                 type="button"
                 onClick={() => onNavigate("karya")}
@@ -215,8 +215,8 @@ export default function Hero({ onNavigate }) {
             </div>
           </div>
 
-          {/* Kolom kanan: kartu kode mengambang */}
-          <div className="col-span-12 lg:col-span-4">
+          {/* Kolom kanan: kartu kode mengambang (desktop) */}
+          <div className="hidden lg:col-span-4 lg:block">
             <div
               data-parallax="-0.14"
               className="relative mx-auto mt-2 w-full max-w-[350px] pb-8 pl-2 pr-2 sm:max-w-[380px] lg:mr-0 lg:mt-16"
@@ -288,7 +288,7 @@ export default function Hero({ onNavigate }) {
 
       {/* Petunjuk scroll di atas bukit gelap */}
       <div className="pointer-events-none absolute inset-x-0 bottom-4 z-20 flex flex-col items-center gap-2 text-[#F7F1E7]/85 sm:bottom-5">
-        <span className="font-mono text-[9px] font-medium uppercase tracking-[0.28em]">
+        <span className="font-mono text-[8.5px] font-medium uppercase tracking-[0.24em] sm:text-[9px] sm:tracking-[0.28em]">
           Scroll untuk menelusuri lapisan
         </span>
         <span className="block h-7 w-px overflow-hidden bg-white/20">
