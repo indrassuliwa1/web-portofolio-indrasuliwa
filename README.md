@@ -1,16 +1,32 @@
-# React + Vite
+# Porto Indra — Parallax Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Portofolio interaktif **Indra Suliwa — Full Stack Developer** dengan desain parallax berlapis.
+Dibangun ringan tanpa Three.js/WebGL: hanya React, GSAP ScrollTrigger, Lenis, Tailwind CSS, dan animasi CSS.
 
-Currently, two official plugins are available:
+## Menjalankan
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+Build produksi:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm run build
+npm run preview
+```
 
-## Expanding the Oxlint configuration
+## Struktur
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- `src/App.jsx` — orkestrasi smooth scroll (Lenis), ScrollTrigger, parallax, reveal, dan state modal/navigasi.
+- `src/components/parallax/` — Navbar, Hero, About, Skills, Projects, Experience, Certificates, Contact, modal, dan dekorasi.
+- `src/utils/sectionData.js` — seluruh konten personal, skill, proyek, pengalaman, dan sertifikat (mudah diedit).
+- `src/index.css` — grain kertas, animasi CSS ringan, dan utilitas visual.
+
+## Catatan desain
+
+- Parallax berbasis `transform` GPU-friendly (`data-parallax`, `data-parallax-scope`, `data-parallax-x`).
+- Menghormati `prefers-reduced-motion` dan menonaktifkan smooth wheel di perangkat sentuh.
+- Section Sertifikasi menampilkan 6 sertifikat pilihan; koleksi lengkap (18) dibuka lewat modal galeri dengan filter kategori.
+- Aset proyek & sertifikat berada di `public/project/` dan `public/Sertifikat/`.

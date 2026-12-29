@@ -1,28 +1,25 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
+  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
     extend: {
       fontFamily: {
         sans: ['"Plus Jakarta Sans"', "system-ui", "sans-serif"],
-        serif: ['"Cormorant Garamond"', "Georgia", "serif"],
-        heading: ['"Cormorant Garamond"', "Georgia", "serif"],
-        mono: ['"JetBrains Mono"', "monospace"],
+        display: ['"Instrument Serif"', "Georgia", "serif"],
+        serif: ['"Instrument Serif"', "Georgia", "serif"],
+        mono: ['"JetBrains Mono"', "ui-monospace", "monospace"],
       },
       colors: {
-        parchment: "#F6F0E6",
-        beige: "#EFE7DA",
-        sand: "#DFD3C0",
-        walnut: "#4A3425",
-        espresso: "#241912",
-        oak: "#8C6548",
-        slateBlue: "#4B6478",
-        mutedBlue: "#6E8898",
-        terracotta: "#9E4B3B",
-        brass: "#C49A52",
+        paper: "#F3EDE2",
+        cream: "#F7F1E7",
+        ink: "#17130F",
+        clay: "#D65A3A",
+        clayDark: "#B84428",
+        amber: "#E8B45A",
+        gold: "#D9B36C",
+        cobalt: "#132C45",
+        dusk: "#2A1A27",
+        night: "#0B1220",
       },
     },
   },

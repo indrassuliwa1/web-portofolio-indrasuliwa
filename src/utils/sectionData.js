@@ -10,7 +10,7 @@ export const PERSONAL_INFO = {
   role: "Full Stack Developer",
   shortRole: "Full Stack Developer",
   prologueQuote:
-    "Setiap baris kode adalah benang halus yang menggerakkan ide menjadi pengalaman nyata yang hidup, hangat, dan bermakna.",
+    "Setiap baris kode adalah lapisan kecil yang menyusun pengalaman besar—terasa hidup, hangat, dan bermakna.",
   subtitle:
     "Merancang dan membangun aplikasi web yang andal, mudah dipelihara, dan berorientasi pada manusia—memadukan ketelitian rekayasa perangkat lunak dengan rasa artistik menggunakan React, Laravel, dan Python.",
   location: "Bandung, Indonesia",
@@ -57,8 +57,8 @@ export const SKILL_TOTEMS = [
     id: "programming",
     actNumber: "I",
     title: "Programming Core",
-    artifactName: "The Brass Pendulum",
-    color: "#8C6548",
+    tagline: "Fondasi logika yang kuat.",
+    color: "#9A5B2C",
     summary: "Fondasi bahasa pemrograman untuk logika aplikasi, otomasi, dan pemrosesan data.",
     items: ["JavaScript (ES6+)", "PHP", "Python", "SQL", "HTML5", "CSS3"],
   },
@@ -66,17 +66,17 @@ export const SKILL_TOTEMS = [
     id: "frontend",
     actNumber: "II",
     title: "Frontend & Interactive UI",
-    artifactName: "The Optical Prism",
-    color: "#4B6478",
-    summary: "Membangun antarmuka modern yang halus, responsif, dan imersif di berbagai layar.",
-    items: ["React", "Tailwind CSS", "Three.js", "GSAP", "Framer Motion", "Flutter"],
+    tagline: "Antarmuka yang terasa hidup.",
+    color: "#C9502F",
+    summary: "Membangun antarmuka modern yang halus, responsif, dan ekspresif di berbagai layar.",
+    items: ["React", "Tailwind CSS", "GSAP", "Vite", "Framer Motion", "Flutter"],
   },
   {
     id: "backend",
     actNumber: "III",
     title: "Backend & Database",
-    artifactName: "The Clockwork Gears",
-    color: "#9E4B3B",
+    tagline: "Arsitektur rapi di balik layar.",
+    color: "#2C5C7C",
     summary: "Merancang layanan server, autentikasi, integrasi API, dan skema penyimpanan relasional.",
     items: ["Laravel", "RESTful API", "MySQL", "PostgreSQL", "Architecture MVC"],
   },
@@ -84,8 +84,8 @@ export const SKILL_TOTEMS = [
     id: "ai-ml",
     actNumber: "IV",
     title: "AI, Vision & IoT",
-    artifactName: "The Botanical Lens",
-    color: "#5C7A58",
+    tagline: "Kecerdasan yang menyelesaikan masalah.",
+    color: "#4E6B4B",
     summary: "Integrasi model kecerdasan buatan dan computer vision ke dalam produk aplikatif.",
     items: ["Computer Vision", "MobileNetV3", "BERTopic NLP", "AI Integration", "IoT Telemetry"],
   },
@@ -93,8 +93,8 @@ export const SKILL_TOTEMS = [
     id: "security",
     actNumber: "V",
     title: "Cybersecurity & Quality",
-    artifactName: "The Guardian Astrolabe",
-    color: "#B5893E",
+    tagline: "Aman, bersih, dan bisa diandalkan.",
+    color: "#584878",
     summary: "Kesadaran keamanan aplikasi, privasi digital, serta praktik kode yang aman dan bersih.",
     items: ["Cyber Security", "Web App Hardening", "Digital Privacy", "Git Workflow"],
   },
@@ -107,7 +107,8 @@ export const PROJECTS_DATA = [
     title: "Tomatocare AI",
     category: "Computer Vision & IoT",
     year: "2025",
-    color: "#5C7A58",
+    color: "#A7D46F",
+    dark: true,
     image: "/project/project 1.png",
     isPortrait: true,
     description:
@@ -129,7 +130,8 @@ export const PROJECTS_DATA = [
     title: "CV Analyze with AI",
     category: "AI Web Application",
     year: "2025",
-    color: "#4B6478",
+    color: "#C9502F",
+    dark: false,
     image: "/project/project2.png",
     isPortrait: false,
     description:
@@ -151,7 +153,8 @@ export const PROJECTS_DATA = [
     title: "Website Taekwondo",
     category: "Community Web Platform",
     year: "2024",
-    color: "#9E4B3B",
+    color: "#D9F26B",
+    dark: true,
     image: "/project/project3.png",
     isPortrait: false,
     description:
@@ -159,7 +162,7 @@ export const PROJECTS_DATA = [
     story:
       "Menghadirkan identitas digital yang energik, modern, dan mudah diakses bagi pengurus, pelatih, maupun atlet klub.",
     highlights: [
-      "Landing page interaktif dengan hierarki visual tegas & elemen 3D",
+      "Landing page interaktif dengan hierarki visual tegas & animasi yang halus",
       "Struktur program, silabus sabuk, jadwal latihan, dan pendaftaran kelas",
       "Responsif penuh di layar desktop maupun perangkat mobile",
     ],
@@ -173,7 +176,8 @@ export const PROJECTS_DATA = [
     title: "Interactive To-Do List",
     category: "Productivity Craft",
     year: "2024",
-    color: "#B5893E",
+    color: "#E3A33F",
+    dark: false,
     image: null, // Taruh screenshot di /public/project/project4.png lalu isi "/project/project4.png" di sini
     isPortrait: false,
     description:
@@ -390,15 +394,17 @@ export const CERTIFICATES_DATA = [
 // Ubah path gambar menjadi URL aman (spasi, koma, en-dash, dsb.)
 export const certImageUrl = (path) => encodeURI(path);
 
-// Perjalanan waktu: pagi -> siang -> senja -> malam mengikuti scroll
-export const STORY_SCENES = [
-  { id: "scene-intro", number: "01", label: "Prologue", time: "07:00", period: "Pagi" },
-  { id: "scene-about", number: "02", label: "About", time: "09:30", period: "Pagi" },
-  { id: "scene-skills", number: "03", label: "Atelier", time: "12:00", period: "Siang" },
-  { id: "scene-projects", number: "04", label: "Gallery", time: "15:30", period: "Sore" },
-  { id: "scene-experience", number: "05", label: "Chronicle", time: "17:45", period: "Senja" },
-  { id: "scene-certificates", number: "06", label: "Laurels", time: "19:15", period: "Petang" },
-  { id: "scene-contact", number: "07", label: "Curtain Call", time: "21:30", period: "Malam" },
+// Navigasi utama & section id
+export const NAV_ITEMS = [
+  { id: "tentang", label: "Tentang", number: "01" },
+  { id: "keahlian", label: "Keahlian", number: "02" },
+  { id: "karya", label: "Karya", number: "03" },
+  { id: "pengalaman", label: "Pengalaman", number: "04" },
+  { id: "sertifikasi", label: "Sertifikasi", number: "05" },
 ];
 
-export const NIGHT_SCENE_START = 5;
+export const MENU_ITEMS = [
+  { id: "beranda", label: "Beranda", number: "00" },
+  ...NAV_ITEMS,
+  { id: "kontak", label: "Kontak", number: "06" },
+];
