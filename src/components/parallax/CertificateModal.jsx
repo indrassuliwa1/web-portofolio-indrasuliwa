@@ -47,7 +47,7 @@ export default function CertificateModal({ certificate, onClose, onSelectCertifi
 
   return (
     <div
-      className="modal-backdrop fixed inset-0 z-[70] flex items-center justify-center bg-[#08060C]/85 p-3 backdrop-blur-md sm:p-6"
+      className="modal-backdrop fixed inset-0 z-[70] flex items-center justify-center bg-[#0A1610]/85 p-3 backdrop-blur-md sm:p-6"
       role="presentation"
       onClick={onClose}
     >
@@ -55,17 +55,17 @@ export default function CertificateModal({ certificate, onClose, onSelectCertifi
         role="dialog"
         aria-modal="true"
         aria-labelledby="certificate-modal-title"
-        className="modal-panel flex max-h-[93dvh] w-full max-w-4xl flex-col overflow-hidden rounded-[1.6rem] border border-[#E8B45A]/20 bg-[#1B1220] text-[#F7F1E7] shadow-[0_40px_120px_-20px_rgba(0,0,0,0.9)] sm:rounded-[1.9rem]"
+        className="modal-panel flex max-h-[93dvh] w-full max-w-4xl flex-col overflow-hidden rounded-[1.6rem] border border-[#93D486]/20 bg-[#17261D] text-[#EBF3DF] shadow-[0_40px_120px_-20px_rgba(0,0,0,0.9)] sm:rounded-[1.9rem]"
         onClick={(event) => event.stopPropagation()}
       >
         {/* Header */}
         <div className="flex items-start justify-between gap-4 border-b border-white/10 px-5 py-4 sm:px-7 sm:py-5">
           <div className="flex min-w-0 items-start gap-3.5">
-            <span className="mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[#E8B45A]/30 bg-[#E8B45A]/10 text-[#E8B45A]">
+            <span className="mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[#93D486]/30 bg-[#93D486]/10 text-[#93D486]">
               <Award className="h-4 w-4" />
             </span>
             <div className="min-w-0">
-              <p className="font-mono text-[9.5px] font-medium uppercase tracking-[0.2em] text-[#E8B45A]">
+              <p className="font-mono text-[9.5px] font-medium uppercase tracking-[0.2em] text-[#93D486]">
                 Sertifikat {String(currentIndex + 1).padStart(2, "0")} /{" "}
                 {String(total).padStart(2, "0")} · {certificate.category}
               </p>
@@ -86,7 +86,7 @@ export default function CertificateModal({ certificate, onClose, onSelectCertifi
             type="button"
             onClick={onClose}
             aria-label="Tutup pratinjau sertifikat"
-            className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/15 text-[#F7F1E7] transition duration-300 hover:border-[#E8B45A] hover:bg-[#E8B45A] hover:text-[#1B1220]"
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/15 text-[#EBF3DF] transition duration-300 hover:border-[#93D486] hover:bg-[#93D486] hover:text-[#17261D]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -94,7 +94,7 @@ export default function CertificateModal({ certificate, onClose, onSelectCertifi
 
         {/* Gambar sertifikat */}
         <div
-          className="flex min-h-0 flex-1 items-center justify-center overflow-y-auto bg-[#100A14] p-4 sm:p-7"
+          className="flex min-h-0 flex-1 items-center justify-center overflow-y-auto bg-[#0F1B13] p-4 sm:p-7"
           data-lenis-prevent
         >
           <img
@@ -106,11 +106,11 @@ export default function CertificateModal({ certificate, onClose, onSelectCertifi
         </div>
 
         {/* Navigasi bawah */}
-        <div className="flex items-center justify-between gap-3 border-t border-white/10 bg-[#170F1C] px-4 py-3.5 sm:px-7 sm:py-4">
+        <div className="flex items-center justify-between gap-3 border-t border-white/10 bg-[#14231A] px-4 py-3.5 sm:px-7 sm:py-4">
           <button
             type="button"
             onClick={goPrevious}
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-4 py-2 text-xs font-medium text-[#F7F1E7] transition duration-300 hover:border-[#E8B45A] hover:text-[#E8B45A]"
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-4 py-2 text-xs font-medium text-[#EBF3DF] transition duration-300 hover:border-[#93D486] hover:text-[#93D486]"
           >
             <ChevronLeft className="h-3.5 w-3.5" />
             Sebelumnya
@@ -126,7 +126,7 @@ export default function CertificateModal({ certificate, onClose, onSelectCertifi
           <button
             type="button"
             onClick={goNext}
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-4 py-2 text-xs font-medium text-[#F7F1E7] transition duration-300 hover:border-[#E8B45A] hover:text-[#E8B45A]"
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-4 py-2 text-xs font-medium text-[#EBF3DF] transition duration-300 hover:border-[#93D486] hover:text-[#93D486]"
           >
             Berikutnya
             <ChevronRight className="h-3.5 w-3.5" />

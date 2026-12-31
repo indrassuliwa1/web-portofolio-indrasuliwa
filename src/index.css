@@ -4,8 +4,8 @@
 
 @layer base {
   html {
-    background-color: #0b0e14;
-    color: #17130f;
+    background-color: #0D1A13;
+    color: #14211A;
     font-family: "Plus Jakarta Sans", system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
@@ -31,8 +31,8 @@
 
   body {
     overflow-x: clip;
-    background-color: #f3ede2;
-    color: #17130f;
+    background-color: #DCEFC4;
+    color: #14211A;
     font-family: "Plus Jakarta Sans", system-ui, sans-serif;
   }
 
@@ -45,12 +45,12 @@
   }
 
   ::selection {
-    background-color: #d65a3a;
-    color: #fbf7ef;
+    background-color: #457A4C;
+    color: #F4F9EC;
   }
 
   :where(a, button, [tabindex]):focus-visible {
-    outline: 2px solid #d65a3a;
+    outline: 2px solid #457A4C;
     outline-offset: 3px;
   }
 
@@ -71,12 +71,12 @@
 
   .text-stroke-ink {
     color: transparent;
-    -webkit-text-stroke: 1px rgba(23, 19, 15, 0.13);
+    -webkit-text-stroke: 1px rgba(20,33,26, 0.13);
   }
 
   .text-stroke-paper {
     color: transparent;
-    -webkit-text-stroke: 1px rgba(247, 241, 231, 0.16);
+    -webkit-text-stroke: 1px rgba(235,243,223, 0.16);
   }
 }
 
@@ -95,25 +95,6 @@
 }
 
 /* -------------------------------------------------------------------------- */
-/*  Subtle grid backgrounds                                                   */
-/* -------------------------------------------------------------------------- */
-.hero-grid {
-  background-image: linear-gradient(to right, rgba(23, 19, 15, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(23, 19, 15, 0.055) 1px, transparent 1px);
-  background-size: 86px 86px;
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), transparent 82%);
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), transparent 82%);
-}
-
-.dark-grid {
-  background-image: linear-gradient(to right, rgba(247, 241, 231, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(247, 241, 231, 0.055) 1px, transparent 1px);
-  background-size: 92px 92px;
-  mask-image: radial-gradient(ellipse at 50% 40%, black 10%, transparent 78%);
-  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, black 10%, transparent 78%);
-}
-
-/* -------------------------------------------------------------------------- */
 /*  Scroll progress                                                           */
 /* -------------------------------------------------------------------------- */
 .scroll-progress {
@@ -125,15 +106,6 @@
 /* -------------------------------------------------------------------------- */
 /*  Keyframes & lightweight CSS animations                                    */
 /* -------------------------------------------------------------------------- */
-@keyframes marquee {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
 @keyframes drift {
   0%,
   100% {
@@ -286,11 +258,6 @@
   }
 }
 
-.animate-marquee {
-  animation: marquee 42s linear infinite;
-  will-change: transform;
-}
-
 .animate-drift {
   animation: drift 16s ease-in-out infinite;
 }
@@ -340,9 +307,97 @@
   animation: menuItemIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.pause-hover:hover .animate-marquee,
-.pause-hover:hover .animate-spin-slower {
-  animation-play-state: paused;
+/* -------------------------------------------------------------------------- */
+/*  Spotlight — glow lembut mengikuti kursor pada kartu                        */
+/* -------------------------------------------------------------------------- */
+.spotlight {
+  position: relative;
+}
+
+.spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  background: radial-gradient(
+    300px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(147, 212, 134, 0.2),
+    transparent 68%
+  );
+}
+
+.spotlight-ink::after {
+  background: radial-gradient(
+    260px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(69, 122, 76, 0.16),
+    transparent 66%
+  );
+}
+
+.spotlight:hover::after,
+.spotlight:focus-visible::after {
+  opacity: 1;
+}
+
+@media (pointer: coarse) {
+  .spotlight::after {
+    display: none;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Crop marks — sudut registration kartu, seperti tanda cetak/peta            */
+/* -------------------------------------------------------------------------- */
+.crop-marks {
+  position: absolute;
+  inset: 9px;
+  pointer-events: none;
+}
+
+.crop-marks::before,
+.crop-marks::after {
+  content: "";
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  opacity: 0.38;
+}
+
+.crop-marks::before {
+  top: 0;
+  left: 0;
+  border-top: 1px solid currentColor;
+  border-left: 1px solid currentColor;
+}
+
+.crop-marks::after {
+  bottom: 0;
+  right: 0;
+  border-bottom: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Medan kontur yang bernapas                                                 */
+/* -------------------------------------------------------------------------- */
+.contour-breath {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: contourBreath 16s ease-in-out infinite;
+}
+
+@keyframes contourBreath {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
 }
 
 /* -------------------------------------------------------------------------- */
@@ -353,17 +408,17 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #ddd3c3;
+  background: #CBDCB4;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #b59a7d;
+  background: #97AA7E;
   border-radius: 9999px;
-  border: 2px solid #ddd3c3;
+  border: 2px solid #CBDCB4;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #9a7a5c;
+  background: #7E9067;
 }
 
 /* -------------------------------------------------------------------------- */

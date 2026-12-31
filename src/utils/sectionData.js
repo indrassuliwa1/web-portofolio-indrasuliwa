@@ -58,7 +58,7 @@ export const SKILL_TOTEMS = [
     actNumber: "I",
     title: "Programming Core",
     tagline: "Fondasi logika yang kuat.",
-    color: "#9A5B2C",
+    color: "#2E5C3B",
     summary: "Fondasi bahasa pemrograman untuk logika aplikasi, otomasi, dan pemrosesan data.",
     items: ["JavaScript (ES6+)", "PHP", "Python", "SQL", "HTML5", "CSS3"],
   },
@@ -67,7 +67,7 @@ export const SKILL_TOTEMS = [
     actNumber: "II",
     title: "Frontend & Interactive UI",
     tagline: "Antarmuka yang terasa hidup.",
-    color: "#C9502F",
+    color: "#3F7A49",
     summary: "Membangun antarmuka modern yang halus, responsif, dan ekspresif di berbagai layar.",
     items: ["React", "Tailwind CSS", "GSAP", "Vite", "Framer Motion", "Flutter"],
   },
@@ -76,7 +76,7 @@ export const SKILL_TOTEMS = [
     actNumber: "III",
     title: "Backend & Database",
     tagline: "Arsitektur rapi di balik layar.",
-    color: "#2C5C7C",
+    color: "#2F7057",
     summary: "Merancang layanan server, autentikasi, integrasi API, dan skema penyimpanan relasional.",
     items: ["Laravel", "RESTful API", "MySQL", "PostgreSQL", "Architecture MVC"],
   },
@@ -85,7 +85,7 @@ export const SKILL_TOTEMS = [
     actNumber: "IV",
     title: "AI, Vision & IoT",
     tagline: "Kecerdasan yang menyelesaikan masalah.",
-    color: "#4E6B4B",
+    color: "#5C9455",
     summary: "Integrasi model kecerdasan buatan dan computer vision ke dalam produk aplikatif.",
     items: ["Computer Vision", "MobileNetV3", "BERTopic NLP", "AI Integration", "IoT Telemetry"],
   },
@@ -94,7 +94,7 @@ export const SKILL_TOTEMS = [
     actNumber: "V",
     title: "Cybersecurity & Quality",
     tagline: "Aman, bersih, dan bisa diandalkan.",
-    color: "#584878",
+    color: "#3D7A66",
     summary: "Kesadaran keamanan aplikasi, privasi digital, serta praktik kode yang aman dan bersih.",
     items: ["Cyber Security", "Web App Hardening", "Digital Privacy", "Git Workflow"],
   },
@@ -107,7 +107,7 @@ export const PROJECTS_DATA = [
     title: "Tomatocare AI",
     category: "Computer Vision & IoT",
     year: "2025",
-    color: "#A7D46F",
+    color: "#93D486",
     dark: true,
     image: "/project/project 1.png",
     isPortrait: true,
@@ -130,7 +130,7 @@ export const PROJECTS_DATA = [
     title: "CV Analyze with AI",
     category: "AI Web Application",
     year: "2025",
-    color: "#C9502F",
+    color: "#3F7A49",
     dark: false,
     image: "/project/project2.png",
     isPortrait: false,
@@ -153,7 +153,7 @@ export const PROJECTS_DATA = [
     title: "Website Taekwondo",
     category: "Community Web Platform",
     year: "2024",
-    color: "#D9F26B",
+    color: "#C9EC8F",
     dark: true,
     image: "/project/project3.png",
     isPortrait: false,
@@ -176,7 +176,7 @@ export const PROJECTS_DATA = [
     title: "Interactive To-Do List",
     category: "Productivity Craft",
     year: "2024",
-    color: "#E3A33F",
+    color: "#64B37C",
     dark: false,
     image: null, // Taruh screenshot di /public/project/project4.png lalu isi "/project/project4.png" di sini
     isPortrait: false,
@@ -234,6 +234,34 @@ export const EXPERIENCE_DATA = [
 // Gambar sertifikat ada di folder /public/Sertifikat.
 // Untuk menambah sertifikat baru: taruh gambarnya di folder itu lalu tambahkan satu objek di sini.
 // Sertifikat bertanda "TODO" belum punya data penerbit/tahun yang pasti — silakan disesuaikan.
+// Alur kerja — empat titik ukur untuk section "Alur".
+export const PROCESS_STEPS = [
+  {
+    number: "01",
+    title: "Peta awal",
+    description:
+      "Masalah, pengguna, dan batasan dipetakan lebih dulu. Ruang lingkup disepakati sebelum satu garis antarmuka digambar.",
+  },
+  {
+    number: "02",
+    title: "Cetak biru",
+    description:
+      "Arsitektur dipilih di sini: alur data, kontrak API, dan struktur komponen. Keputusan mahal diambil sebelum coding dimulai.",
+  },
+  {
+    number: "03",
+    title: "Ekspedisi",
+    description:
+      "Pengerjaan dibagi increment kecil yang bisa didemokan tiap minggu—feedback masuk sebelum lapisan berikutnya ditutup.",
+  },
+  {
+    number: "04",
+    title: "Titik ukur",
+    description:
+      "Rilis bukan garis finis: metrik, bug report, dan umpan balik menentukan lapisan mana yang dipertajam berikutnya.",
+  },
+];
+
 export const CERTIFICATE_CATEGORIES = [
   "Semua",
   "Profesional",
@@ -399,12 +427,13 @@ export const NAV_ITEMS = [
   { id: "tentang", label: "Tentang", number: "01" },
   { id: "keahlian", label: "Keahlian", number: "02" },
   { id: "karya", label: "Karya", number: "03" },
-  { id: "pengalaman", label: "Pengalaman", number: "04" },
-  { id: "sertifikasi", label: "Sertifikasi", number: "05" },
+  { id: "alur", label: "Alur", number: "04" },
+  { id: "pengalaman", label: "Pengalaman", number: "05" },
+  { id: "sertifikasi", label: "Sertifikasi", number: "06" },
 ];
 
 export const MENU_ITEMS = [
   { id: "beranda", label: "Beranda", number: "00" },
   ...NAV_ITEMS,
-  { id: "kontak", label: "Kontak", number: "06" },
+  { id: "kontak", label: "Kontak", number: "07" },
 ];

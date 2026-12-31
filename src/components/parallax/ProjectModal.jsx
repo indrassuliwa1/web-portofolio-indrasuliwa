@@ -21,7 +21,7 @@ function ProjectLinks({ project, className = "" }) {
           href={project.githubUrl}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-2 rounded-full bg-[#17130F] px-5 py-3 text-xs font-semibold text-[#FBF7EF] transition duration-300 hover:bg-[#C9502F]"
+          className="inline-flex items-center gap-2 rounded-full bg-[#14211A] px-5 py-3 text-xs font-semibold text-[#F4F9EC] transition duration-300 hover:bg-[#3F7A49]"
         >
           <GithubIcon className="h-4 w-4" />
           Lihat Repositori
@@ -32,7 +32,7 @@ function ProjectLinks({ project, className = "" }) {
             href={project.liveUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-[#17130F] px-5 py-3 text-xs font-semibold text-[#FBF7EF] transition duration-300 hover:bg-[#C9502F]"
+            className="inline-flex items-center gap-2 rounded-full bg-[#14211A] px-5 py-3 text-xs font-semibold text-[#F4F9EC] transition duration-300 hover:bg-[#3F7A49]"
           >
             Buka Live Demo
             <ArrowUpRight className="h-3.5 w-3.5" />
@@ -41,7 +41,7 @@ function ProjectLinks({ project, className = "" }) {
             href={project.githubUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-[#17130F]/20 px-5 py-3 text-xs font-semibold text-[#17130F] transition duration-300 hover:border-[#17130F]/60"
+            className="inline-flex items-center gap-2 rounded-full border border-[#14211A]/20 px-5 py-3 text-xs font-semibold text-[#14211A] transition duration-300 hover:border-[#14211A]/60"
           >
             <GithubIcon className="h-4 w-4" />
             Source GitHub
@@ -92,7 +92,7 @@ export default function ProjectModal({ project, onClose, onSelectProject }) {
 
   return (
     <div
-      className="modal-backdrop fixed inset-0 z-[70] flex items-center justify-center bg-[#090706]/85 p-3 backdrop-blur-md sm:p-6"
+      className="modal-backdrop fixed inset-0 z-[70] flex items-center justify-center bg-[#0B130D]/85 p-3 backdrop-blur-md sm:p-6"
       role="presentation"
       onClick={onClose}
     >
@@ -100,17 +100,17 @@ export default function ProjectModal({ project, onClose, onSelectProject }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="project-modal-title"
-        className="modal-panel flex max-h-[93dvh] w-full max-w-5xl flex-col overflow-hidden rounded-[1.6rem] border border-white/15 bg-[#F8F2E8] text-[#17130F] shadow-[0_45px_130px_-25px_rgba(0,0,0,0.85)] sm:rounded-[2rem]"
+        className="modal-panel flex max-h-[93dvh] w-full max-w-5xl flex-col overflow-hidden rounded-[1.6rem] border border-white/15 bg-[#F0F6E2] text-[#14211A] shadow-[0_45px_130px_-25px_rgba(0,0,0,0.85)] sm:rounded-[2rem]"
         onClick={(event) => event.stopPropagation()}
       >
         {/* Top bar */}
-        <div className="flex items-center justify-between gap-3 border-b border-[#17130F]/10 bg-[#FBF7EF] px-5 py-4 sm:px-7">
+        <div className="flex items-center justify-between gap-3 border-b border-[#14211A]/10 bg-[#F4F9EC] px-5 py-4 sm:px-7">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span className="inline-flex items-center gap-2 rounded-full bg-[#17130F] px-3 py-1 font-mono text-[9.5px] font-medium uppercase tracking-[0.16em] text-[#FBF7EF]">
-              <Sparkles className="h-3 w-3 text-[#E8B45A]" />
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#14211A] px-3 py-1 font-mono text-[9.5px] font-medium uppercase tracking-[0.16em] text-[#F4F9EC]">
+              <Sparkles className="h-3 w-3 text-[#93D486]" />
               {project.act} / {String(total).padStart(2, "0")}
             </span>
-            <span className="font-mono text-[9.5px] font-medium uppercase tracking-[0.18em] text-[#7A6B5B]">
+            <span className="font-mono text-[9.5px] font-medium uppercase tracking-[0.18em] text-[#59654E]">
               {project.category} · {project.year}
             </span>
           </div>
@@ -119,7 +119,7 @@ export default function ProjectModal({ project, onClose, onSelectProject }) {
             type="button"
             onClick={onClose}
             aria-label="Tutup studi kasus"
-            className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[#17130F]/15 text-[#17130F] transition duration-300 hover:border-[#17130F] hover:bg-[#17130F] hover:text-[#FBF7EF]"
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[#14211A]/15 text-[#14211A] transition duration-300 hover:border-[#14211A] hover:bg-[#14211A] hover:text-[#F4F9EC]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -128,9 +128,9 @@ export default function ProjectModal({ project, onClose, onSelectProject }) {
         {/* Isi modal (scrollable) */}
         <div ref={scrollBodyRef} className="min-h-0 flex-1 overflow-y-auto" data-lenis-prevent>
           {/* Pratinjau visual */}
-          <div className="bg-[#11100F] p-4 sm:p-7">
+          <div className="bg-[#131F17] p-4 sm:p-7">
             {project.image ? (
-              <div className="flex items-center justify-center overflow-hidden rounded-[1.35rem] border border-white/10 bg-[#0B0A09] p-3 sm:p-5">
+              <div className="flex items-center justify-center overflow-hidden rounded-[1.35rem] border border-white/10 bg-[#0D1710] p-3 sm:p-5">
                 <img
                   key={project.id}
                   src={certImageUrl(project.image)}
@@ -150,7 +150,7 @@ export default function ProjectModal({ project, onClose, onSelectProject }) {
           {/* Detail proyek */}
           <div className="grid gap-8 p-6 sm:p-9 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-7">
-              <p className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-[#B5472B]">
+              <p className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-[#417C4B]">
                 Studi Kasus
               </p>
               <h2
@@ -159,10 +159,10 @@ export default function ProjectModal({ project, onClose, onSelectProject }) {
               >
                 {project.title}
               </h2>
-              <p className="mt-4 text-sm leading-7 text-[#51463C] sm:text-[15px]">
+              <p className="mt-4 text-sm leading-7 text-[#495541] sm:text-[15px]">
                 {project.description}
               </p>
-              <blockquote className="mt-5 border-l-2 border-[#C9502F]/60 pl-4 font-display text-[1.28rem] italic leading-snug text-[#3F342C]">
+              <blockquote className="mt-5 border-l-2 border-[#3F7A49]/60 pl-4 font-display text-[1.28rem] italic leading-snug text-[#3B4735]">
                 “{project.story}”
               </blockquote>
 
@@ -170,7 +170,7 @@ export default function ProjectModal({ project, onClose, onSelectProject }) {
                 {project.technologies.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-full border border-[#17130F]/10 bg-[#EFE6D8] px-3 py-1 font-mono text-[10px] font-medium text-[#4D4238]"
+                    className="rounded-full border border-[#14211A]/10 bg-[#E6EFD8] px-3 py-1 font-mono text-[10px] font-medium text-[#475340]"
                   >
                     {tech}
                   </span>
@@ -181,24 +181,24 @@ export default function ProjectModal({ project, onClose, onSelectProject }) {
             </div>
 
             <aside className="lg:col-span-5">
-              <div className="rounded-[1.5rem] border border-[#17130F]/10 bg-[#EFE6D8]/70 p-5 sm:p-6">
-                <p className="flex items-center gap-2 font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-[#7A6B5B]">
-                  <Expand className="h-3.5 w-3.5 text-[#C9502F]" />
+              <div className="rounded-[1.5rem] border border-[#14211A]/10 bg-[#E6EFD8]/70 p-5 sm:p-6">
+                <p className="flex items-center gap-2 font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-[#59654E]">
+                  <Expand className="h-3.5 w-3.5 text-[#3F7A49]" />
                   Hal yang Menonjol
                 </p>
                 <ul className="mt-4 space-y-3.5">
                   {project.highlights.map((highlight) => (
                     <li
                       key={highlight}
-                      className="flex items-start gap-2.5 text-[13px] leading-6 text-[#463B32]"
+                      className="flex items-start gap-2.5 text-[13px] leading-6 text-[#434F3B]"
                     >
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#4E7B4E]" />
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#457A4C]" />
                       <span>{highlight}</span>
                     </li>
                   ))}
                 </ul>
               </div>
-              <p className="mt-4 font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#7A6B5B]">
+              <p className="mt-4 font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#59654E]">
                 Gunakan ← / → untuk melihat proyek lain · ESC untuk menutup
               </p>
             </aside>
@@ -206,28 +206,28 @@ export default function ProjectModal({ project, onClose, onSelectProject }) {
         </div>
 
         {/* Footer navigasi proyek */}
-        <div className="flex items-center justify-between gap-3 border-t border-[#17130F]/10 bg-[#F1E8DA] px-4 py-3.5 sm:px-6">
+        <div className="flex items-center justify-between gap-3 border-t border-[#14211A]/10 bg-[#E9F1DC] px-4 py-3.5 sm:px-6">
           <button
             type="button"
             onClick={() => onSelectProject(previous.id)}
-            className="group inline-flex min-w-0 items-center gap-2 rounded-full border border-[#17130F]/15 px-3.5 py-2 text-left text-xs font-medium text-[#17130F] transition duration-300 hover:border-[#17130F]/50 sm:px-4"
+            className="group inline-flex min-w-0 items-center gap-2 rounded-full border border-[#14211A]/15 px-3.5 py-2 text-left text-xs font-medium text-[#14211A] transition duration-300 hover:border-[#14211A]/50 sm:px-4"
           >
             <ChevronLeft className="h-3.5 w-3.5 shrink-0" />
             <span className="truncate">
-              <span className="hidden text-[#7A6B5B] sm:inline">Sebelumnya · </span>
+              <span className="hidden text-[#59654E] sm:inline">Sebelumnya · </span>
               {previous.title}
             </span>
           </button>
-          <span className="hidden shrink-0 font-mono text-[10px] text-[#7A6B5B] sm:inline">
+          <span className="hidden shrink-0 font-mono text-[10px] text-[#59654E] sm:inline">
             {String(currentIndex + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
           </span>
           <button
             type="button"
             onClick={() => onSelectProject(next.id)}
-            className="group inline-flex min-w-0 items-center gap-2 rounded-full border border-[#17130F]/15 px-3.5 py-2 text-right text-xs font-medium text-[#17130F] transition duration-300 hover:border-[#17130F]/50 sm:px-4"
+            className="group inline-flex min-w-0 items-center gap-2 rounded-full border border-[#14211A]/15 px-3.5 py-2 text-right text-xs font-medium text-[#14211A] transition duration-300 hover:border-[#14211A]/50 sm:px-4"
           >
             <span className="truncate">
-              <span className="hidden text-[#7A6B5B] sm:inline">Berikutnya · </span>
+              <span className="hidden text-[#59654E] sm:inline">Berikutnya · </span>
               {next.title}
             </span>
             <ChevronRight className="h-3.5 w-3.5 shrink-0" />

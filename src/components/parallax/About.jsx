@@ -1,6 +1,9 @@
 import React from "react";
 import { GraduationCap } from "lucide-react";
 import { ABOUT_DATA, PERSONAL_INFO } from "../../utils/sectionData";
+import CountUp from "../ui/CountUp";
+import ContourField from "./Contours";
+import SectionMarker from "./SectionMarker";
 
 const STATS = [
   { value: "3.83", label: "IPK / 4.00" },
@@ -14,19 +17,16 @@ export default function About() {
     <section
       id="tentang"
       aria-labelledby="tentang-title"
-      className="relative overflow-hidden bg-[#F3EDE2] py-20 text-[#17130F] sm:py-32 lg:py-36"
+      className="relative overflow-hidden bg-[#DCEFC4] py-20 text-[#14211A] sm:py-32 lg:py-36"
     >
-      {/* Dekorasi latar */}
-      <div
-        data-parallax="0.18"
-        aria-hidden="true"
-        className="text-stroke-ink pointer-events-none absolute -right-[4vw] top-16 select-none font-display text-[25vw] italic leading-none sm:top-20"
-      >
-        About
-      </div>
-      <div
-        className="pointer-events-none absolute -left-24 top-[28%] h-80 w-80 rounded-full bg-[#E8B45A]/20 blur-3xl"
-        aria-hidden="true"
+      <SectionMarker number="01" label="Tentang" />
+
+      {/* Dekorasi latar: medan kontur */}
+      <ContourField
+        parallax="0.16"
+        rings={9}
+        seed={4}
+        className="absolute -left-48 top-[26%] h-[32rem] w-[32rem] text-[#2E5C3B] opacity-[0.12] lg:h-[44rem] lg:w-[44rem]"
       />
 
       <div className="section-pad relative mx-auto w-full max-w-[1280px]">
@@ -34,24 +34,20 @@ export default function About() {
           {/* Kolom kiri: narasi */}
           <div className="col-span-12 lg:col-span-7">
             <div data-reveal>
-              <p className="eyebrow flex items-center gap-3 text-[#B5472B]">
-                <span className="h-px w-8 bg-[#C9502F]/60" />
-                01 — Tentang Saya
-              </p>
               <h2
                 id="tentang-title"
                 className="mt-5 font-display text-[clamp(2.9rem,6vw,5.4rem)] leading-[0.96] tracking-[-0.025em]"
               >
                 Kode yang rapi,
                 <br />
-                <span className="italic text-[#C9502F]">rasa yang hidup.</span>
+                rasa yang hidup.
               </h2>
             </div>
 
             <div
               data-reveal
               data-reveal-delay="0.08"
-              className="mt-6 space-y-4 text-[14px] leading-7 text-[#4D4238] sm:mt-8 sm:space-y-5 sm:text-[15.5px] sm:leading-8"
+              className="mt-6 space-y-4 text-[14px] leading-7 text-[#475340] sm:mt-8 sm:space-y-5 sm:text-[15.5px] sm:leading-8"
             >
               {ABOUT_DATA.bio.map((paragraph) => (
                 <p key={paragraph} className="max-w-[38rem]">
@@ -61,7 +57,7 @@ export default function About() {
             </div>
 
             {/* Fokus keahlian */}
-            <div className="mt-8 border-t border-[#17130F]/12 sm:mt-10">
+            <div className="mt-8 border-t border-[#14211A]/12 sm:mt-10">
               {ABOUT_DATA.focus.map((item, index) => {
                 const [title, detail] = item.split(" — ");
                 return (
@@ -69,15 +65,12 @@ export default function About() {
                     key={item}
                     data-reveal
                     data-reveal-delay={String(0.05 * index)}
-                    className="group grid grid-cols-[2rem_1fr] gap-x-3 gap-y-1.5 border-b border-[#17130F]/12 py-5 sm:grid-cols-[3rem_11rem_1fr] sm:gap-x-5"
+                    className="group grid grid-cols-1 gap-x-5 gap-y-1.5 border-b border-[#14211A]/12 py-5 sm:grid-cols-[11rem_1fr]"
                   >
-                    <span className="pt-1 font-mono text-[10px] font-medium tracking-[0.1em] text-[#C9502F]">
-                      0{index + 1}
-                    </span>
-                    <h3 className="font-display text-[1.55rem] leading-none tracking-tight transition-colors duration-300 group-hover:text-[#C9502F] sm:text-[1.6rem]">
+                    <h3 className="font-display text-[1.55rem] leading-none tracking-tight transition-colors duration-300 group-hover:text-[#3F7A49] sm:text-[1.6rem]">
                       {title}
                     </h3>
-                    <p className="col-start-2 text-[13px] leading-6 text-[#5B4E43] sm:col-start-3 sm:text-sm">
+                    <p className="text-[13px] leading-6 text-[#4F5C46] sm:text-sm">
                       {detail}
                     </p>
                   </div>
@@ -91,58 +84,70 @@ export default function About() {
             <div className="relative mx-auto w-full max-w-[410px] pb-16 lg:ml-auto lg:mr-0 lg:pt-6">
               {/* Bentuk dekoratif di belakang */}
               <div
-                data-parallax="0.14"
-                className="pointer-events-none absolute -right-8 -top-2 h-40 w-40 rounded-full bg-[#E8B45A]/45 sm:-right-12 sm:h-48 sm:w-48"
-                aria-hidden="true"
-              />
-              <div
                 data-parallax="0.22"
-                className="pointer-events-none absolute -left-8 top-[38%] hidden h-16 w-16 rounded-full border border-[#17130F]/15 sm:block"
+                className="pointer-events-none absolute -left-8 top-[38%] hidden h-16 w-16 rounded-full border border-[#14211A]/15 sm:block"
                 aria-hidden="true"
               />
 
               <div data-parallax="-0.05">
                 <div
                   data-reveal
-                  className="relative overflow-hidden rounded-t-[999px] rounded-b-[2rem] border border-[#17130F]/15 bg-[#17130F] p-2.5 shadow-[0_45px_90px_-35px_rgba(56,32,17,0.55)]"
+                  className="relative overflow-hidden rounded-t-[999px] rounded-b-[2rem] border border-[#14211A]/15 bg-[#14211A] p-2.5 shadow-[0_45px_90px_-35px_rgba(36,56,36,0.55)]"
                 >
-                  <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[1.5rem] bg-[linear-gradient(180deg,#F8D8AE_0%,#F1B37F_46%,#D87854_100%)]">
-                    {/* Langit di dalam lengkungan */}
-                    <div data-parallax="0.08" className="absolute inset-0" aria-hidden="true">
-                      <div className="absolute right-[12%] top-[14%] h-24 w-24 rounded-full bg-[radial-gradient(circle_at_35%_30%,#FFE8B8_0%,#F6BE66_40%,#E77443_100%)] shadow-[0_0_55px_rgba(246,190,102,0.7)] sm:h-28 sm:w-28" />
-                      <div className="animate-spin-slower absolute right-[5%] top-[9%] h-36 w-36 rounded-full border border-dashed border-[#C9502F]/25 sm:h-40 sm:w-40" />
-                      <div className="absolute left-[18%] top-[27%] h-6 w-20 rounded-full bg-[#FCF8F1]/70" />
-                      <div className="absolute left-[45%] top-[19%] h-4 w-14 rounded-full bg-[#FCF8F1]/55" />
+                  <div className="relative isolate aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[1.5rem] bg-[#12211A]">
+                    {/* Foto Indra — duotone hijau biar nyatu sama palet */}
+                    <div className="absolute inset-0 z-[1]">
+                      <img
+                        src="/photo/indra.jpg"
+                        alt="Foto Indra Suliwa"
+                        loading="eager"
+                        className="h-full w-full object-cover object-[50%_18%] contrast-[1.04] grayscale"
+                      />
+                      {/* Duotone: shadow → hutan gelap, highlight → mint */}
+                      <div
+                        className="absolute inset-0 bg-[#12211A] mix-blend-lighten"
+                        aria-hidden="true"
+                      />
+                      <div
+                        className="absolute inset-0 bg-[#DCEFC4] mix-blend-multiply"
+                        aria-hidden="true"
+                      />
+                      {/* Sedikit warna asli balik di wajah biar tetap hidup */}
+                      <div
+                        className="absolute inset-0 bg-[#457A4C]/15 mix-blend-overlay"
+                        aria-hidden="true"
+                      />
                     </div>
 
-                    {/* Bukit kertas di dalam lengkungan */}
+                    {/* Bukit kertas menahan bagian bawah foto */}
                     <svg
-                      className="absolute inset-x-0 bottom-0 z-[2] h-[58%] w-full"
+                      className="absolute inset-x-0 bottom-0 z-[2] h-[42%] w-full"
                       viewBox="0 0 400 280"
                       preserveAspectRatio="none"
                       aria-hidden="true"
                     >
                       <path
                         d="M0 152 C 60 112 112 132 172 96 C 232 62 282 114 332 86 C 362 72 386 88 400 78 L400 280 L0 280 Z"
-                        fill="#B9573D"
-                        opacity="0.82"
+                        fill="#79A863"
+                        opacity="0.55"
                       />
                       <path
                         d="M0 192 C 52 162 102 182 162 156 C 232 126 292 172 342 150 C 372 140 390 150 400 142 L400 280 L0 280 Z"
-                        fill="#76382F"
+                        fill="#4E7C44"
+                        opacity="0.85"
                       />
                       <path
                         d="M0 232 C 72 206 132 232 202 210 C 272 190 332 222 400 198 L400 280 L0 280 Z"
-                        fill="#1B1411"
+                        fill="#182619"
                       />
                     </svg>
 
                     {/* Monogram & caption */}
-                    <div className="absolute inset-x-0 bottom-12 z-10 px-6 text-[#FBF7EF] sm:bottom-14 sm:px-7">
+                    <div className="absolute inset-x-0 bottom-12 z-10 px-6 text-[#F4F9EC] sm:bottom-14 sm:px-7">
                       <span className="block font-display text-[3.2rem] italic leading-[0.78] sm:text-[4rem]">
                         IS
                       </span>
-                      <p className="mt-2 font-mono text-[8.5px] uppercase tracking-[0.2em] text-[#FBF7EF]/70 sm:tracking-[0.22em]">
+                      <p className="mt-2 font-mono text-[8.5px] uppercase tracking-[0.2em] text-[#F4F9EC]/70 sm:tracking-[0.22em]">
                         {PERSONAL_INFO.shortRole} · Bandung, ID
                       </p>
                     </div>
@@ -156,7 +161,7 @@ export default function About() {
                 className="pointer-events-none absolute left-2 top-[23%] z-20 sm:-left-7"
               >
                 <div
-                  className="animate-float rounded-full border border-[#17130F]/10 bg-[#FBF7EF] px-3.5 py-2 font-mono text-[10px] font-semibold text-[#17130F] shadow-[0_16px_30px_-14px_rgba(50,25,10,0.45)]"
+                  className="animate-float rounded-full border border-[#14211A]/10 bg-[#F4F9EC] px-3.5 py-2 font-mono text-[10px] font-semibold text-[#14211A] shadow-[0_16px_30px_-14px_rgba(30,50,32,0.45)]"
                   style={{ "--tilt": "-6deg" }}
                 >
                   React
@@ -167,7 +172,7 @@ export default function About() {
                 className="pointer-events-none absolute right-2 top-[46%] z-20 sm:-right-4"
               >
                 <div
-                  className="animate-float rounded-full border border-[#17130F]/10 bg-[#17130F] px-3.5 py-2 font-mono text-[10px] font-semibold text-[#FBF7EF] shadow-[0_16px_30px_-14px_rgba(50,25,10,0.5)]"
+                  className="animate-float rounded-full border border-[#14211A]/10 bg-[#14211A] px-3.5 py-2 font-mono text-[10px] font-semibold text-[#F4F9EC] shadow-[0_16px_30px_-14px_rgba(30,50,32,0.5)]"
                   style={{ "--tilt": "5deg", animationDelay: "-2.6s" }}
                 >
                   Laravel
@@ -182,25 +187,25 @@ export default function About() {
                 <div
                   data-reveal
                   data-reveal-delay="0.12"
-                  className="rounded-2xl border border-[#17130F]/10 bg-[#FBF7EF]/95 p-4 shadow-[0_26px_55px_-24px_rgba(56,32,17,0.45)] backdrop-blur-md sm:p-5"
+                  className="rounded-2xl border border-[#14211A]/10 bg-[#F4F9EC]/95 p-4 shadow-[0_26px_55px_-24px_rgba(36,56,36,0.45)] backdrop-blur-md sm:p-5"
                 >
                   <div className="flex items-start gap-3.5">
-                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#17130F] text-[#F7F1E7]">
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#14211A] text-[#EBF3DF]">
                       <GraduationCap className="h-5 w-5" />
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
-                        <span className="font-mono text-[9px] font-medium uppercase tracking-[0.2em] text-[#8A6A4F]">
+                        <span className="font-mono text-[9px] font-medium uppercase tracking-[0.2em] text-[#71805D]">
                           Latar Akademik
                         </span>
-                        <span className="rounded-full bg-[#E8B45A]/25 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#78421B]">
+                        <span className="rounded-full bg-[#93D486]/25 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#3D6C45]">
                           IPK {ABOUT_DATA.education.gpa}
                         </span>
                       </div>
                       <p className="mt-1.5 font-display text-[1.6rem] leading-none tracking-tight">
                         {ABOUT_DATA.education.degree}
                       </p>
-                      <p className="mt-1.5 text-xs font-medium text-[#5B4E43]">
+                      <p className="mt-1.5 text-xs font-medium text-[#4F5C46]">
                         {ABOUT_DATA.education.campus} · {ABOUT_DATA.education.location}
                       </p>
                     </div>
@@ -212,18 +217,18 @@ export default function About() {
         </div>
 
         {/* Statistik ringkas */}
-        <div className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-[1.5rem] border border-[#17130F]/12 bg-[#17130F]/10 sm:mt-20 sm:rounded-[1.75rem] lg:grid-cols-4">
+        <div className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-[1.5rem] border border-[#14211A]/12 bg-[#14211A]/10 sm:mt-20 sm:rounded-[1.75rem] lg:grid-cols-4">
           {STATS.map((stat, index) => (
             <div
               key={stat.label}
               data-reveal
               data-reveal-delay={String(index * 0.06)}
-              className="bg-[#F8F3EA] px-4 py-5 sm:px-8 sm:py-9"
+              className="bg-[#F0F7E4] px-4 py-5 sm:px-8 sm:py-9"
             >
-              <div className="font-display text-[2.6rem] leading-none tracking-tight text-[#17130F] sm:text-[3.8rem]">
-                {stat.value}
+              <div className="font-display text-[2.6rem] leading-none tracking-tight text-[#14211A] sm:text-[3.8rem]">
+                <CountUp value={stat.value} />
               </div>
-              <p className="mt-2 font-mono text-[9px] font-medium uppercase tracking-[0.16em] text-[#6B5D4E] sm:mt-2.5 sm:text-[10px] sm:tracking-[0.2em]">
+              <p className="mt-2 font-mono text-[9px] font-medium uppercase tracking-[0.16em] text-[#5F6C53] sm:mt-2.5 sm:text-[10px] sm:tracking-[0.2em]">
                 {stat.label}
               </p>
             </div>

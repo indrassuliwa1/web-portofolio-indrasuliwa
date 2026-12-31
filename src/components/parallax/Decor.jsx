@@ -27,7 +27,7 @@ export function Stars({ count = 28, seed = 1, className = "" }) {
       {stars.map((star, index) => (
         <span
           key={index}
-          className="animate-twinkle absolute rounded-full bg-[#F7F1E7]"
+          className="animate-twinkle absolute rounded-full bg-[#EBF3DF]"
           style={{
             left: star.left,
             top: star.top,
@@ -52,21 +52,21 @@ export function OrbitDisc({ className = "", tone = "sun" }) {
     <div className={`pointer-events-none aspect-square ${className}`} aria-hidden="true">
       <div
         className="animate-spin-slower absolute inset-0 rounded-full border border-dashed"
-        style={{ borderColor: isSun ? "rgba(201,80,47,0.28)" : "rgba(232,180,90,0.22)" }}
+        style={{ borderColor: isSun ? "rgba(63,122,73,0.28)" : "rgba(147,212,134,0.22)" }}
       />
       <div
         className="absolute inset-[9%] rounded-full border"
-        style={{ borderColor: isSun ? "rgba(201,80,47,0.2)" : "rgba(232,180,90,0.16)" }}
+        style={{ borderColor: isSun ? "rgba(63,122,73,0.2)" : "rgba(147,212,134,0.16)" }}
       />
       <div
         className="absolute inset-[16%] rounded-full"
         style={{
           background: isSun
-            ? "radial-gradient(circle at 35% 28%, #FFE8B8 0%, #F6BE66 36%, #E77443 72%, #C94E2C 100%)"
-            : "radial-gradient(circle at 38% 30%, #F7C77A 0%, #E0754A 44%, #8E3B47 78%, #3A2138 100%)",
+            ? "radial-gradient(circle at 35% 28%, #F5F6C6 0%, #B2E2A2 36%, #A9CE74 72%, #4E8A50 100%)"
+            : "radial-gradient(circle at 38% 30%, #BDE7AE 0%, #86B87A 44%, #4E7A5E 78%, #24402E 100%)",
           boxShadow: isSun
-            ? "0 40px 120px -20px rgba(214, 90, 58, 0.55)"
-            : "0 40px 140px -30px rgba(224, 117, 74, 0.45)",
+            ? "0 40px 120px -20px rgba(69,122,76, 0.55)"
+            : "0 40px 140px -30px rgba(134,184,122, 0.45)",
         }}
       />
       <div className="absolute right-[23%] top-[20%] h-[8%] w-[8%] rounded-full bg-white/50 blur-[2px]" />

@@ -9,12 +9,19 @@ import MarqueeBand from "./components/parallax/MarqueeBand";
 import About from "./components/parallax/About";
 import Skills from "./components/parallax/Skills";
 import Projects from "./components/parallax/Projects";
+import Process from "./components/parallax/Process";
 import Experience from "./components/parallax/Experience";
 import Certificates from "./components/parallax/Certificates";
 import Contact from "./components/parallax/Contact";
 import CertificateModal from "./components/parallax/CertificateModal";
 import CertificateGalleryModal from "./components/parallax/CertificateGalleryModal";
 import ProjectModal from "./components/parallax/ProjectModal";
+import CursorGlow from "./components/ui/CursorGlow";
+import {
+  useCursorParallax,
+  useScrollVelocityTracking,
+  useVelocitySkew,
+} from "./hooks/interactions";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -45,6 +52,13 @@ export default function App() {
     activeSectionRef.current = id;
     setActiveSection(id);
   }, []);
+
+  /* ---------------------------------------------------------------------- */
+  /*  Interaksi cursor: parallax global, kecepatan scroll, skew teks       */
+  /* ---------------------------------------------------------------------- */
+  useCursorParallax();
+  useScrollVelocityTracking();
+  useVelocitySkew();
 
   /* ---------------------------------------------------------------------- */
   /*  Smooth scroll + scroll-driven parallax (GSAP ScrollTrigger & Lenis)   */
@@ -382,10 +396,10 @@ export default function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-[#0B0E14] text-[#17130F]">
+    <div className="relative min-h-screen overflow-x-clip bg-[#0D1A13] text-[#14211A]">
       {/* Indikator progres baca */}
       <div
-        className="scroll-progress fixed inset-x-0 top-0 z-[60] h-[2px] bg-gradient-to-r from-[#E8B45A] via-[#D65A3A] to-[#E8B45A]"
+        className="scroll-progress fixed inset-x-0 top-0 z-[60] h-[2px] bg-gradient-to-r from-[#93D486] via-[#457A4C] to-[#93D486]"
         aria-hidden="true"
       />
 
@@ -403,6 +417,7 @@ export default function App() {
         <About />
         <Skills />
         <Projects onOpenProject={handleOpenProject} onNavigate={handleNavigate} />
+        <Process />
         <Experience onNavigate={handleNavigate} />
         <Certificates
           onSelectCertificate={handleOpenCertificate}
@@ -432,6 +447,9 @@ export default function App() {
 
       {/* Tekstur kertas tipis */}
       <div className="grain" aria-hidden="true" />
+
+      {/* Aksen cursor */}
+      <CursorGlow />
     </div>
   );
 }
